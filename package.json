@@ -1,13 +1,23 @@
 {
-  "name": "tmp",
+  "name": "portfolio",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Dark, glassmorphic portfolio for an AI Agent & RAG Developer — React, Three.js, Framer Motion",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayush-s-tomar/portfolio.git"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check-links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",

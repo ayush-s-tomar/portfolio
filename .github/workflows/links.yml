@@ -1,0 +1,21 @@
+name: Link check
+
+# Third-party free-tier demos sleep, move, or die on their own schedule.
+# Checking weekly (not on every PR) keeps CI green while still catching dead cards.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-links.mjs
