@@ -1,90 +1,128 @@
-# Ayush Tomar — Portfolio
+# 🤖 AI Data Analyst
 
-[![Live Demo](https://img.shields.io/badge/demo-live-29f6c6?style=flat-square)](https://ayush-s-tomar.vercel.app)
-[![Vite](https://img.shields.io/badge/build-vite-646cff?style=flat-square)](https://vitejs.dev)
-[![React](https://img.shields.io/badge/react-18-61dafb?style=flat-square)](https://react.dev)
-[![License](https://img.shields.io/badge/license-restricted-orange?style=flat-square)](#license)
+Upload your data — CSV, Excel, PDF, Parquet, XML, SQLite, ODS, or Feather. Ask questions in plain English. Get instant charts & insights.
 
-### [→ ayush-s-tomar.vercel.app](https://ayush-s-tomar.vercel.app)
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://askthedata-ai.streamlit.app/)
+[![Streamlit](https://img.shields.io/badge/streamlit-app-FF4B4B?logo=streamlit&logoColor=white)](https://askthedata-ai.streamlit.app/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/ayush-s-tomar/ai-data-analyst/actions/workflows/ci.yml/badge.svg)](https://github.com/ayush-s-tomar/ai-data-analyst/actions/workflows/ci.yml)
 
-A dark, glassmorphic portfolio with a live Three.js agent-graph hero, glowing project cards, and scroll-triggered motion — built to show shipped AI/agent work, not just a demo.
+## 📸 Demo
 
-Most portfolios list projects. This one is meant to work like a pitch: the hero states the positioning in one line, the agent-graph background reinforces "AI agents" visually instead of just in text, and every project card links straight to a live deployment — so a recruiter or client can verify shipped work in seconds, not take my word for it.
+![AI Data Analyst demo — sales rep performance heatmap by region](assets/ai-data-analyst-demo.png)
 
-![Portfolio preview — dark glassmorphic hero with animated agent-graph background](public/preview.png)
+Asking *"Show me the sales rep performance heatmap by region"* generates an interactive heatmap instantly — no code required. The AI writes the pandas/seaborn code, runs it, and explains what the results mean.
 
-<!-- TODO: a short screen-recording GIF would outperform the static image above — the agent-graph
-motion, scroll-triggered animation, and glassmorphism are the actual pitch, and none of that
-reads from a still frame. The live demo link covers this for now, but a GIF keeps someone
-on the README instead of requiring a click-through. -->
+## ✨ Features
 
-## Contents
-- [Stack](#stack)
-- [Run locally](#run-locally)
-- [Build for production](#build-for-production)
-- [Deploy](#deploy-free--vercel)
-- [Customize](#customize)
-- [Notes](#notes)
-- [License](#license)
-
-## Stack
-
-| Layer | Tech |
+| Feature | Description |
 |---|---|
-| Frontend | React, Vite, Tailwind CSS v4 |
-| Motion | Framer Motion, Three.js (animated agent-graph background) |
-| Deploy | Vercel |
+| 📁 Multi-format upload | Drag and drop CSV, Excel, PDF, Parquet, XML, SQLite, ODS, or Feather — no setup, no conversion |
+| 💬 Natural language queries | Ask questions the way you'd ask a colleague |
+| 📊 Auto-generated charts | Bar, line, scatter, heatmap, and more |
+| 🧠 Session memory | Follow-up questions build on previous answers |
+| ⚡ Fast inference | Powered by Groq's LPU hardware |
+| 🆓 100% free to run | No paid API keys required |
 
-## Run locally
+## 📂 Supported File Formats
 
-```bash
-npm install
-npm run dev
+| Format | Extension |
+|---|---|
+| CSV | `.csv` |
+| Excel | `.xlsx`, `.xls` |
+| PDF | `.pdf` |
+| Parquet | `.parquet` |
+| XML | `.xml` |
+| SQLite | `.db`, `.sqlite` |
+| OpenDocument Spreadsheet | `.ods` |
+| Feather | `.feather` |
+
+## 🌐 Live Demo
+
+**[askthedata-ai.streamlit.app](https://askthedata-ai.streamlit.app/)** — single-service Streamlit app, no backend wake-up delay.
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| App | Streamlit |
+| AI Model | Groq API — `openai/gpt-oss-120b` |
+| Data Processing | pandas, matplotlib, seaborn |
+| Hosting | Streamlit Community Cloud |
+
+## 🔄 Why Streamlit over FastAPI + React?
+
+This project originally shipped as a FastAPI backend + React frontend, deployed on Render + Vercel. That setup meant two services to keep alive, a keep-alive ping workaround for Render's free-tier cold starts, and CORS/deployment coordination across two platforms for a single-user data tool that didn't need it.
+
+Streamlit collapses that into one file, one deployment target, and zero cold-start delay — a better fit for the actual use case. The legacy code is kept for reference (see below) but is no longer the deployed path.
+
+## 🚀 Local Setup
+
+### Prerequisites
+
+Get a free Groq API key — no credit card needed:
+
+1. Sign up at [console.groq.com](https://console.groq.com)
+2. Go to **API Keys** → **Create API Key**
+
+### Run it
+
+```powershell
+git clone https://github.com/ayush-s-tomar/ai-data-analyst.git
+cd ai-data-analyst/streamlit_app
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-Opens at `http://localhost:5173`.
+Create `.streamlit/secrets.toml` inside `streamlit_app/`:
 
-## Build for production
-
-```bash
-npm run build
-npm run preview
+```toml
+GROQ_API_KEY = "gsk_your_key_here"
 ```
 
-Output goes to `dist/`.
+Start the app:
 
-## Deploy (free — Vercel)
+```powershell
+streamlit run streamlit_app.py
+```
 
-1. Push this repo to GitHub.
-2. On [vercel.com](https://vercel.com) → **New Project** → import the repo.
-3. Framework preset: **Vite** · Build command: `npm run build` · Output dir: `dist`.
-4. Deploy.
+✅ App running at `http://localhost:8501`
 
-Netlify works the same way — build command `npm run build`, publish dir `dist`.
+## ☁️ Deployment (Streamlit Community Cloud)
 
-## Customize
+1. Push your project to GitHub
+2. Streamlit Cloud → New app → connect your repo
+3. Set entry point to `streamlit_app/streamlit_app.py`
+4. Add secret: `GROQ_API_KEY = your key`
+5. Deploy
 
-| File | What it controls |
-|---|---|
-| `src/data.js` | All project content, stack tags, metrics — edit this first |
-| `src/components/Hero.jsx` | Headline, subtext, stats line |
-| `src/components/Contact.jsx` | Email, testimonial, availability line |
-| `src/index.css` | Color tokens at the top — controls the whole palette |
-| `src/components/AgentGraph.jsx` | `NODE_COUNT` / `CONNECT_DIST` — hero graph density |
+## 📂 Project Structure
 
-## Notes
+```
+ai-data-analyst/
+├── streamlit_app/
+│   ├── streamlit_app.py      # Main app — file parsing, Groq integration, UI
+│   ├── requirements.txt
+│   └── .streamlit/           # secrets.toml (gitignored)
+├── legacy/
+│   ├── backend/               # Archived FastAPI backend (not deployed)
+│   └── frontend/              # Archived React frontend (not deployed)
+└── assets/                    # Demo images and screenshots
+```
 
-- **Why Three.js for the hero:** a static hero image doesn't communicate "agent systems" the way a live, connected node graph does — the animation is the pitch, not decoration.
-- **Performance:** node count and connection distance are tuned (see `AgentGraph.jsx`) to stay smooth on mid-range laptops; drop `NODE_COUNT` first if you notice frame drops on your machine.
-- Respects `prefers-reduced-motion` for accessibility — the graph animation is disabled for users who request it.
-- No backend — fully static, deploys as a single Vite build, so there's no cold-start latency on load.
-- **Project links are third-party free-tier deployments** (Streamlit Cloud, Render, Vercel). They sleep, get renamed, or break independently of this site, and the "verify shipped work in seconds" pitch only holds while every card link works. Run `node scripts/check-links.mjs` to check every URL in `src/data.js` (Node 18+; exits non-zero on any failure, so it also works in CI). It catches dead or renamed URLs, not apps that load but fail on first use, so click through each live demo before sharing the site.
-- Update the `mailto:` address in `Contact.jsx` and demo links in `data.js` before reusing.
+> `backend/` and `frontend/` are archived under `legacy/` for reference only — see [`legacy/README.md`](legacy/README.md) for why they were retired. They are not maintained and not part of the active deployment.
 
-## License
+## 💡 Example Prompts
 
-All rights reserved. This repository is public for portfolio and review purposes only. The code, project write-ups, testimonial content, bio, and design may not be copied, redistributed, or reused without permission.
+Try asking things like:
 
----
+- "Show me a bar chart of sales by region"
+- "What's the revenue trend over time?"
+- "Which product performs best by units sold?"
+- "Compare customer ratings across segments"
+- "Show me the sales rep performance heatmap by region"
 
-Built by [Ayush Tomar](https://github.com/ayush-s-tomar) · [LinkedIn](https://www.linkedin.com/in/ayushsinghtomar) · [Dev.to](https://dev.to/ayushsinghtomar)
+## 📄 License
+
+MIT — free to use, modify, and deploy.
