@@ -1,5 +1,5 @@
-﻿import { motion } from 'framer-motion';
-import { Mail, ExternalLink, Star } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Mail, ExternalLink, FileText, Star } from 'lucide-react';
 import GithubIcon from './GithubIcon';
 
 export default function Contact() {
@@ -11,17 +11,28 @@ export default function Contact() {
         viewport={{ once: true }}
         className="max-w-lg mx-auto mb-10 text-center"
       >
-        <div className="flex items-center justify-center gap-1 mb-3">
+        <div
+          role="img"
+          aria-label="Rated 5 out of 5 stars by an Upwork client"
+          className="flex items-center justify-center gap-1 mb-3"
+        >
           {Array.from({ length: 5 }).map((_, i) => (
-            <Star key={i} size={14} className="fill-[var(--mint)] text-[var(--mint)]" />
+            <Star key={i} size={14} aria-hidden="true" className="fill-[var(--mint)] text-[var(--mint)]" />
           ))}
         </div>
         <p className="text-[var(--ink-muted)] italic text-sm leading-relaxed">
-          "Great work from start to finish — everything was delivered as
-          expected and the quality was excellent."
+          &ldquo;Great work from start to finish &mdash; everything was delivered as
+          expected and the quality was excellent.&rdquo;
         </p>
         <p className="font-mono text-xs text-[var(--ink-muted)] mt-2">
-          — Upwork client, AI Chatbot Development
+          &mdash; Upwork client, AI Chatbot Development &middot;{' '}
+          <a
+            href="https://www.upwork.com/freelancers/ayushtomar"
+            target="_blank" rel="noreferrer"
+            className="underline underline-offset-2 hover:text-[var(--mint)] transition-colors"
+          >
+            view profile
+          </a>
         </p>
       </motion.div>
 
@@ -44,7 +55,7 @@ export default function Contact() {
           work on agent systems and RAG pipelines.
         </p>
         <p className="font-mono text-xs text-[var(--mint)] mb-9 relative z-10">
-          Currently taking on select freelance projects — usually respond within 24h.
+          Currently taking on select freelance projects &mdash; usually respond within 24h.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 relative z-10">
           <a
@@ -52,6 +63,13 @@ export default function Contact() {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--ink)] text-[var(--bg)] font-medium text-sm hover:scale-[1.03] transition-transform"
           >
             <Mail size={16} /> say hello
+          </a>
+          <a
+            href="/resume.pdf"
+            target="_blank" rel="noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-sm font-mono hover:border-[var(--mint)] transition-colors"
+          >
+            <FileText size={16} /> resume
           </a>
           <a
             href="https://github.com/ayush-s-tomar"
@@ -78,7 +96,7 @@ export default function Contact() {
       </motion.div>
 
       <footer className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-[var(--ink-muted)]">
-        <span>© {new Date().getFullYear()} Ayush Tomar. Built with React, Three.js &amp; Framer Motion.</span>
+        <span>&copy; {new Date().getFullYear()} Ayush Tomar. Built with React, Three.js &amp; Framer Motion.</span>
         <span>Gwalior, India</span>
       </footer>
     </section>
