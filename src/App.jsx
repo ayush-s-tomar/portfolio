@@ -1,4 +1,5 @@
-﻿import { Analytics } from '@vercel/analytics/react';
+import { MotionConfig } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -12,18 +13,28 @@ import CommandPalette from './components/CommandPalette';
 
 export default function App() {
   return (
-    <div className="relative min-h-screen">
-      <ScrollProgress />
-      <CustomCursor />
-      <CommandPalette />
-      <Nav />
-      <Hero />
-      <Projects />
-      <ShippingLog />
-      <About />
-      <Skills />
-      <Contact />
-      <Analytics />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--bg)]"
+        >
+          Skip to content
+        </a>
+        <ScrollProgress />
+        <CustomCursor />
+        <CommandPalette />
+        <Nav />
+        <main id="main" tabIndex={-1} className="outline-none">
+          <Hero />
+          <Projects />
+          <ShippingLog />
+          <About />
+          <Skills />
+          <Contact />
+        </main>
+        <Analytics />
+      </div>
+    </MotionConfig>
   );
 }
