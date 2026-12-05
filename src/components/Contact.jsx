@@ -96,7 +96,7 @@ export default function Contact() {
       </motion.div>
 
       <footer className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-[var(--ink-muted)]">
-        <span>&copy; {new Date().getFullYear()} Ayush Tomar. Built with React, Three.js &amp; Framer Motion.</span>
+        <span>&copy; {new Date().getFullYear()} Ayush Singh Tomar. Built with React, Three.js &amp; Framer Motion.</span>
         <span>Gwalior, India</span>
       </footer>
     </section>
