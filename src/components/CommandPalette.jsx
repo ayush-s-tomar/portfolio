@@ -5,6 +5,7 @@ import { projects } from '../data';
 
 const sections = [
   { label: 'Work', href: '#work', hint: 'section' },
+  { label: 'Evidence', href: '#evidence', hint: 'section' },
   { label: 'About', href: '#about', hint: 'section' },
   { label: 'Stack', href: '#stack', hint: 'section' },
   { label: 'Contact', href: '#contact', hint: 'section' },
