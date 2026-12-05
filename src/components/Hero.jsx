@@ -1,22 +1,43 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, FileText } from 'lucide-react';
 import GithubIcon from './GithubIcon';
+import AgentTrace from './AgentTrace';
 
-// Lazy-loaded so the Three.js scene doesn't block first paint of the hero
-// text/CTA — it loads in a separate chunk and fades in once ready, instead
-// of delaying First Contentful Paint / Largest Contentful Paint.
+// Separate chunk, and only mounted once the browser is idle (never on data-saver),
+// so the hero text and buttons always paint first.
 const AgentGraph = lazy(() => import('./AgentGraph'));
 
+function useIdleMount() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (navigator.connection?.saveData) return undefined;
+    const start = () => setReady(true);
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(start, { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(start, 400);
+    return () => clearTimeout(id);
+  }, []);
+  return ready;
+}
+
 export default function Hero() {
+  const graphReady = useIdleMount();
+
   return (
     <section id="top" className="relative min-h-screen flex items-center grid-bg overflow-hidden">
-      <Suspense fallback={null}>
-        <AgentGraph />
-      </Suspense>
+      {graphReady && (
+        <Suspense fallback={null}>
+          <AgentGraph />
+        </Suspense>
+      )}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--bg)]/40 to-[var(--bg)]" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 pt-24 pb-16 w-full">
+        <AgentTrace />
+
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
