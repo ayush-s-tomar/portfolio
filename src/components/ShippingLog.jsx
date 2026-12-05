@@ -1,4 +1,4 @@
-﻿import { motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 const incidents = [
   {
@@ -14,8 +14,8 @@ const incidents = [
     body: 'Built an LLM-as-judge eval harness to catch RAG regressions automatically. Then found the judge itself was scoring answers against a shorter context slice than the answer model actually saw — silently penalizing correct answers as unsupported.',
   },
   {
-    title: 'PowerShell writes to wherever it feels like',
-    body: 'Out-File and Set-Content were silently writing to the wrong working directory and corrupting UTF-8 with BOM markers. Now I run pwd before every file write and use [System.IO.File]::WriteAllText() with explicit no-BOM encoding.',
+    title: 'A reasoning model returned empty answers, silently',
+    body: 'On hard questions the answer model came back blank with no error. The reasoning model was spending its whole max_tokens budget on internal reasoning before writing a single word. Caught only after adding structured logging of finish_reason, then fixed by budgeting for reasoning tokens.',
   },
 ];
 
