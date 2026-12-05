@@ -1,128 +1,60 @@
-# 🤖 AI Data Analyst
+# Ayush Singh Tomar — Portfolio
 
-Upload your data — CSV, Excel, PDF, Parquet, XML, SQLite, ODS, or Feather. Ask questions in plain English. Get instant charts & insights.
+[![CI](https://github.com/ayush-s-tomar/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ayush-s-tomar/portfolio/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/demo-live-29f6c6?style=flat-square)](https://ayush-s-tomar.vercel.app)
+[![License](https://img.shields.io/badge/license-all_rights_reserved-orange?style=flat-square)](#license)
 
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://askthedata-ai.streamlit.app/)
-[![Streamlit](https://img.shields.io/badge/streamlit-app-FF4B4B?logo=streamlit&logoColor=white)](https://askthedata-ai.streamlit.app/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
-[![CI](https://github.com/ayush-s-tomar/ai-data-analyst/actions/workflows/ci.yml/badge.svg)](https://github.com/ayush-s-tomar/ai-data-analyst/actions/workflows/ci.yml)
+### [ayush-s-tomar.vercel.app](https://ayush-s-tomar.vercel.app)
 
-## 📸 Demo
+A dark, glassmorphic portfolio for an AI Agent & RAG Developer, built to show shipped work and measured results rather than list skills. Every project card links to a live deployment, and an Evidence section puts before/after eval numbers on the page.
 
-![AI Data Analyst demo — sales rep performance heatmap by region](assets/ai-data-analyst-demo.png)
+![Portfolio preview: dark glassmorphic hero with animated agent-graph background](public/preview.png)
 
-Asking *"Show me the sales rep performance heatmap by region"* generates an interactive heatmap instantly — no code required. The AI writes the pandas/seaborn code, runs it, and explains what the results mean.
+## What is on the page
 
-## ✨ Features
-
-| Feature | Description |
+| Section | What it shows |
 |---|---|
-| 📁 Multi-format upload | Drag and drop CSV, Excel, PDF, Parquet, XML, SQLite, ODS, or Feather — no setup, no conversion |
-| 💬 Natural language queries | Ask questions the way you'd ask a colleague |
-| 📊 Auto-generated charts | Bar, line, scatter, heatmap, and more |
-| 🧠 Session memory | Follow-up questions build on previous answers |
-| ⚡ Fast inference | Powered by Groq's LPU hardware |
-| 🆓 100% free to run | No paid API keys required |
+| Hero | Positioning in one line, a live Three.js agent graph, and an animated agent-trace card (plan, search, reflect, loop, report) |
+| Projects | Shipped work, each with code and a live demo |
+| Evidence | Before/after eval results: LoRA verdict accuracy 17.7% to 88.5%, score error 32.03 to 5.39 points, retrieval confidence 29% to 62% |
+| Incidents | Real production bugs and how they were found |
+| Stack, About, Contact | Skills, background, and ways to reach me |
 
-## 📂 Supported File Formats
+## Stack
 
-| Format | Extension |
+| Layer | Tech |
 |---|---|
-| CSV | `.csv` |
-| Excel | `.xlsx`, `.xls` |
-| PDF | `.pdf` |
-| Parquet | `.parquet` |
-| XML | `.xml` |
-| SQLite | `.db`, `.sqlite` |
-| OpenDocument Spreadsheet | `.ods` |
-| Feather | `.feather` |
+| Frontend | React 19, Vite, Tailwind CSS v4 |
+| Motion | Framer Motion, Three.js via React Three Fiber |
+| Quality | oxlint, GitHub Actions (lint and build on every push, weekly link check) |
+| Deploy | Vercel |
 
-## 🌐 Live Demo
+## Development
 
-**[askthedata-ai.streamlit.app](https://askthedata-ai.streamlit.app/)** — single-service Streamlit app, no backend wake-up delay.
+Requires Node 20.19+.
 
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| App | Streamlit |
-| AI Model | Groq API — `openai/gpt-oss-120b` |
-| Data Processing | pandas, matplotlib, seaborn |
-| Hosting | Streamlit Community Cloud |
-
-## 🔄 Why Streamlit over FastAPI + React?
-
-This project originally shipped as a FastAPI backend + React frontend, deployed on Render + Vercel. That setup meant two services to keep alive, a keep-alive ping workaround for Render's free-tier cold starts, and CORS/deployment coordination across two platforms for a single-user data tool that didn't need it.
-
-Streamlit collapses that into one file, one deployment target, and zero cold-start delay — a better fit for the actual use case. The legacy code is kept for reference (see below) but is no longer the deployed path.
-
-## 🚀 Local Setup
-
-### Prerequisites
-
-Get a free Groq API key — no credit card needed:
-
-1. Sign up at [console.groq.com](https://console.groq.com)
-2. Go to **API Keys** → **Create API Key**
-
-### Run it
-
-```powershell
-git clone https://github.com/ayush-s-tomar/ai-data-analyst.git
-cd ai-data-analyst/streamlit_app
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
+```bash
+npm install
+npm run dev          # http://localhost:5173
+npm run lint         # oxlint
+npm run build        # output in dist/
+npm run preview      # serve the production build
+npm run check-links  # verify every project URL in src/data.js
 ```
 
-Create `.streamlit/secrets.toml` inside `streamlit_app/`:
+Project content lives in `src/data.js`. Eval numbers on the page live in `src/components/Evidence.jsx` and should match the repos they come from.
 
-```toml
-GROQ_API_KEY = "gsk_your_key_here"
-```
+## Notes
 
-Start the app:
+* **Performance:** the 3D graph is lazy-loaded in its own chunk, mounts only when the browser is idle, is skipped on data-saver connections, runs fewer nodes on small screens, and pauses while scrolled out of view.
+* **Accessibility:** with `prefers-reduced-motion` set, the graph renders as a single static frame and entrance animations are disabled. There is a skip link, and the command palette (Ctrl/Cmd + K) supports full keyboard navigation.
+* **No backend:** fully static, deployed as a single Vite build.
+* **Project links are third-party free-tier deployments** (Streamlit Cloud, Render, Vercel). They sleep or move independently of this site. A scheduled workflow runs `scripts/check-links.mjs` weekly to catch dead URLs. It cannot catch apps that load but fail on first use, so click through each demo before sharing the site.
 
-```powershell
-streamlit run streamlit_app.py
-```
+## License
 
-✅ App running at `http://localhost:8501`
+All rights reserved. This repository is public for portfolio and review purposes only. The code, project write-ups, testimonial content, bio, and design may not be copied, redistributed, or reused without permission.
 
-## ☁️ Deployment (Streamlit Community Cloud)
+---
 
-1. Push your project to GitHub
-2. Streamlit Cloud → New app → connect your repo
-3. Set entry point to `streamlit_app/streamlit_app.py`
-4. Add secret: `GROQ_API_KEY = your key`
-5. Deploy
-
-## 📂 Project Structure
-
-```
-ai-data-analyst/
-├── streamlit_app/
-│   ├── streamlit_app.py      # Main app — file parsing, Groq integration, UI
-│   ├── requirements.txt
-│   └── .streamlit/           # secrets.toml (gitignored)
-├── legacy/
-│   ├── backend/               # Archived FastAPI backend (not deployed)
-│   └── frontend/              # Archived React frontend (not deployed)
-└── assets/                    # Demo images and screenshots
-```
-
-> `backend/` and `frontend/` are archived under `legacy/` for reference only — see [`legacy/README.md`](legacy/README.md) for why they were retired. They are not maintained and not part of the active deployment.
-
-## 💡 Example Prompts
-
-Try asking things like:
-
-- "Show me a bar chart of sales by region"
-- "What's the revenue trend over time?"
-- "Which product performs best by units sold?"
-- "Compare customer ratings across segments"
-- "Show me the sales rep performance heatmap by region"
-
-## 📄 License
-
-MIT — free to use, modify, and deploy.
+Built by [Ayush Singh Tomar](https://github.com/ayush-s-tomar) · [LinkedIn](https://www.linkedin.com/in/ayushsinghtomar) · [Dev.to](https://dev.to/ayushsinghtomar)
