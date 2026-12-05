@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
 import ShippingLog from './components/ShippingLog';
+import Evidence from './components/Evidence';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
 import CustomCursor from './components/CustomCursor';
@@ -28,6 +29,7 @@ export default function App() {
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
           <Projects />
+          <Evidence />
           <ShippingLog />
           <About />
           <Skills />

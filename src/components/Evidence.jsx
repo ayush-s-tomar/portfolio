@@ -1,0 +1,148 @@
+import { motion, useReducedMotion } from 'framer-motion';
+import { ExternalLink } from 'lucide-react';
+
+// Numbers come from my own eval runs. Keep in sync with data.js and the repos.
+const cases = [
+  {
+    id: 'verdict',
+    source: 'Resume Screener, LoRA',
+    title: 'Fine-tuning fixed judgment, not format',
+    metric: 'Verdict accuracy on 96 held-out examples (higher is better)',
+    unit: '%',
+    max: 100,
+    bars: [
+      { label: 'Base model, zero-shot', value: 17.7 },
+      { label: 'Zero-shot with rubric in prompt', value: 18.8 },
+      { label: 'LoRA fine-tuned (0.44% of weights)', value: 88.5 },
+    ],
+    note: 'Both versions return valid JSON, and the rubric alone barely moved the needle. Only the adapter made the right call.',
+    href: 'https://github.com/ayush-s-tomar/resume-screener-lora',
+    linkLabel: 'view repo',
+  },
+  {
+    id: 'error',
+    source: 'Resume Screener, LoRA',
+    title: 'Scores land closer to the truth',
+    metric: 'Mean absolute error on the ATS score (lower is better)',
+    unit: ' pts',
+    max: 35,
+    lowerIsBetter: true,
+    bars: [
+      { label: 'Base model, zero-shot', value: 32.03 },
+      { label: 'LoRA fine-tuned', value: 5.39 },
+    ],
+    note: 'Same base model, same examples. The adapter does not just format the answer, it estimates the score better.',
+    href: 'https://github.com/ayush-s-tomar/resume-screener-lora',
+    linkLabel: 'view repo',
+  },
+  {
+    id: 'retrieval',
+    source: 'AskMyDocs, RAG',
+    title: 'Better chunks, better answers',
+    metric: 'Chunk match confidence (higher is better)',
+    unit: '%',
+    max: 100,
+    bars: [
+      { label: 'Raw character slicing', value: 29 },
+      { label: 'Sentence-aware chunking', value: 62 },
+    ],
+    note: 'Then a silent bug surfaced: queries were embedded as search_document instead of search_query, degrading every retrieval until measurement exposed it.',
+    href: 'https://github.com/ayush-s-tomar/intellect-docs-ai',
+    linkLabel: 'view repo',
+  },
+];
+
+function delta(c) {
+  const first = c.bars[0].value;
+  const last = c.bars[c.bars.length - 1].value;
+  return c.lowerIsBetter
+    ? '-' + Math.round((1 - last / first) * 100) + '%'
+    : (last / first).toFixed(1) + 'x';
+}
+
+export default function Evidence() {
+  const reduce = useReducedMotion();
+
+  return (
+    <section id="evidence" className="relative py-28 px-6 max-w-6xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="mb-12 max-w-2xl"
+      >
+        <p className="font-mono text-sm text-[var(--mint)] mb-3">$ ./evals --run</p>
+        <h2 className="font-display font-semibold text-4xl md:text-5xl tracking-tight mb-4">
+          Measured, not claimed.
+        </h2>
+        <p className="text-[var(--ink-muted)] leading-relaxed">
+          Every number here comes from an eval I built and ran on my own projects:
+          same test set, same inputs, before and after.
+        </p>
+      </motion.div>
+
+      <div className="grid gap-5 md:grid-cols-3">
+        {cases.map((c) => (
+          <article key={c.id} className="glass rounded-2xl p-6 flex flex-col">
+            <div className="flex items-start justify-between gap-3 mb-2">
+              <p className="font-mono text-xs text-[var(--ink-muted)]">{c.source}</p>
+              <span className="font-mono text-xs rounded-full px-2.5 py-1 border border-[var(--mint)] text-[var(--mint)] shrink-0">
+                {delta(c)}
+              </span>
+            </div>
+            <h3 className="font-display text-xl font-semibold leading-snug mb-1">{c.title}</h3>
+            <p className="font-mono text-[11px] text-[var(--ink-muted)] mb-6">{c.metric}</p>
+
+            <ul className="space-y-4 mb-6">
+              {c.bars.map((b, i) => {
+                const pct = (b.value / c.max) * 100 + '%';
+                const winner = i === c.bars.length - 1;
+                return (
+                  <li key={b.label}>
+                    <div className="flex items-baseline justify-between gap-3 mb-1.5">
+                      <span className={'text-sm ' + (winner ? 'text-[var(--ink)]' : 'text-[var(--ink-muted)]')}>
+                        {b.label}
+                      </span>
+                      <span className={'font-mono text-sm tabular-nums ' + (winner ? 'text-[var(--mint)]' : 'text-[var(--ink-muted)]')}>
+                        {b.value}{c.unit}
+                      </span>
+                    </div>
+                    <div className="h-2 rounded-full bg-white/10 overflow-hidden" aria-hidden="true">
+                      <motion.div
+                        className={'h-full rounded-full ' + (winner ? 'bg-gradient-to-r from-[var(--mint)] to-[var(--violet)]' : 'bg-white/30')}
+                        initial={{ width: reduce ? pct : 0 }}
+                        whileInView={{ width: pct }}
+                        viewport={{ once: true, margin: '-60px' }}
+                        transition={{ duration: 0.9, delay: 0.15 * i, ease: 'easeOut' }}
+                      />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <p className="text-sm text-[var(--ink-muted)] leading-relaxed mb-5">{c.note}</p>
+            <a
+              href={c.href}
+              target="_blank" rel="noreferrer"
+              className="mt-auto inline-flex items-center gap-1.5 font-mono text-xs text-[var(--ink-muted)] hover:text-[var(--mint)] transition-colors"
+            >
+              <ExternalLink size={13} /> {c.linkLabel}
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-[var(--ink-muted)]">
+        <span>Eval harness: LLM-as-judge plus keyword validation, gated in CI.</span>
+        <a
+          href="https://intellect-docs-ai.vercel.app/eval"
+          target="_blank" rel="noreferrer"
+          className="inline-flex items-center gap-1.5 underline underline-offset-2 hover:text-[var(--mint)] transition-colors"
+        >
+          <ExternalLink size={13} /> open the live eval dashboard
+        </a>
+      </div>
+    </section>
+  );
+}
