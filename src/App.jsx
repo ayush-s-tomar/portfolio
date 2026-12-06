@@ -6,6 +6,7 @@ import About from './components/About';
 import Projects from './components/Projects';
 import ShippingLog from './components/ShippingLog';
 import Evidence from './components/Evidence';
+import ProofStrip from './components/ProofStrip';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
 import CustomCursor from './components/CustomCursor';
@@ -28,6 +29,7 @@ export default function App() {
         <Nav />
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
+          <ProofStrip />
           <Projects />
           <Evidence />
           <ShippingLog />

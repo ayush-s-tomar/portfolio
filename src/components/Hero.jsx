@@ -106,7 +106,7 @@ export default function Hero() {
             Open to full-time AI Engineer roles, graduating 2027
           </p>
           <div className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-sm text-[var(--ink)] opacity-80">
-            <span>RAG with CI-gated evals</span>
+            <span>RAG with a built-in LLM-judge eval</span>
             <span>LoRA fine-tune: 17.7% to 88.5% verdict accuracy</span>
             <span>NPTEL Elite, Top 5% (IIT Kanpur)</span>
           </div>
