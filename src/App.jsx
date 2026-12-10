@@ -6,6 +6,9 @@ import About from './components/About';
 import Projects from './components/Projects';
 import ShippingLog from './components/ShippingLog';
 import Evidence from './components/Evidence';
+import PipelineExplorer from './components/PipelineExplorer';
+import Terminal from './components/Terminal';
+import Brief from './components/Brief';
 import ProofStrip from './components/ProofStrip';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
@@ -32,9 +35,12 @@ export default function App() {
           <ProofStrip />
           <Projects />
           <Evidence />
+          <PipelineExplorer />
           <ShippingLog />
+          <Terminal />
           <About />
           <Skills />
+          <Brief />
           <Contact />
         </main>
         <Analytics />
