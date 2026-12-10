@@ -1,8 +1,10 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 const links = [
   { href: '#work', label: 'work' },
+  { href: '#evidence', label: 'evidence' },
+  { href: '#ask', label: 'ask' },
   { href: '#about', label: 'about' },
   { href: '#stack', label: 'stack' },
   { href: '#contact', label: 'contact' },
@@ -39,6 +41,7 @@ export default function Nav() {
 
   return (
     <motion.nav
+      aria-label="Primary"
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -73,6 +76,22 @@ export default function Nav() {
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--mint)]" />
           let's talk
         </motion.a>
+      </div>
+
+      {/* Phones: the desktop links are hidden, so show a scrollable strip instead */}
+      <div className="md:hidden border-t border-[var(--glass-border)]">
+        <div className="max-w-6xl mx-auto px-6 py-2 flex gap-5 overflow-x-auto font-mono text-xs [scrollbar-width:none]">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="shrink-0 py-1 transition-colors"
+              style={{ color: active === l.href ? 'var(--mint)' : 'var(--ink-muted)' }}
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
       </div>
     </motion.nav>
   );

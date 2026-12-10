@@ -1,40 +1,47 @@
-﻿import { useState, useEffect, useRef } from 'react';
-import { motion, useInView, animate, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
+import { motion, useInView, animate, AnimatePresence, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 import { ExternalLink, ArrowUpRight, ChevronDown } from 'lucide-react';
 import GithubIcon from './GithubIcon';
+
+function parseMetric(value) {
+  const m = String(value).match(/^(\d+(?:\.\d+)?)(.*)$/);
+  if (!m) return null;
+  return { target: parseFloat(m[1]), decimals: (m[1].split('.')[1] || '').length, suffix: m[2] };
+}
 
 function AnimatedMetric({ value }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
-  const match = String(value).match(/^(\d+)(.*)$/);
-  const target = match ? parseInt(match[1], 10) : null;
-  const suffix = match ? (match[2] || '') : '';
-
-  const [display, setDisplay] = useState(target !== null ? target : value);
+  const reduce = useReducedMotion();
+  const parsed = parseMetric(value);
+  const [display, setDisplay] = useState(parsed ? parsed.target : 0);
 
   useEffect(() => {
-    if (!inView || target === null) return;
+    const p = parseMetric(value);
+    if (!inView || !p || reduce) return undefined;
     setDisplay(0);
-    const controls = animate(0, target, {
-      duration: 1,
-      ease: 'easeOut',
-      onUpdate(v) {
-        setDisplay(Math.round(v));
-      },
-    });
+    const controls = animate(0, p.target, { duration: 1, ease: 'easeOut', onUpdate: setDisplay });
     return () => controls.stop();
-  }, [inView]);
+  }, [inView, reduce, value]);
 
-  if (target === null) {
-    return <span ref={ref}>{value}</span>;
-  }
-  return <span ref={ref} className="tabular-nums">{display}{suffix}</span>;
+  if (!parsed) return <span ref={ref}>{value}</span>;
+  return (
+    <span ref={ref} className="tabular-nums">
+      {display.toFixed(parsed.decimals)}
+      {parsed.suffix}
+    </span>
+  );
 }
 
 export default function ProjectCard({ project, index }) {
   const [hover, setHover] = useState(false);
   const [caseStudyOpen, setCaseStudyOpen] = useState(false);
   const cardRef = useRef(null);
+  const reduce = useReducedMotion();
+  // Touch devices have no hover, so the detail text is always shown there.
+  const [touch] = useState(() => typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches);
+  const open = touch || hover;
+  const lockTilt = reduce || touch;
 
   const mvX = useMotionValue(0.5);
   const mvY = useMotionValue(0.5);
@@ -67,9 +74,13 @@ export default function ProjectCard({ project, index }) {
       onMouseEnter={() => setHover(true)}
       onMouseLeave={handleLeave}
       onMouseMove={handleMouseMove}
+      onFocus={() => setHover(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) handleLeave();
+      }}
       style={{
-        rotateX,
-        rotateY,
+        rotateX: lockTilt ? 0 : rotateX,
+        rotateY: lockTilt ? 0 : rotateY,
         transformPerspective: 1000,
         borderColor: hover ? 'var(--mint)' : 'var(--glass-border)',
         boxShadow: hover
@@ -116,7 +127,7 @@ export default function ProjectCard({ project, index }) {
 
         <motion.p
           initial={false}
-          animate={{ height: hover ? 'auto' : 0, opacity: hover ? 1 : 0 }}
+          animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
           transition={{ duration: 0.3 }}
           className="text-sm text-[var(--ink-muted)] leading-relaxed overflow-hidden"
         >
@@ -127,6 +138,8 @@ export default function ProjectCard({ project, index }) {
           <div className="mt-3">
             <button
               onClick={() => setCaseStudyOpen((v) => !v)}
+              aria-expanded={caseStudyOpen}
+              aria-controls={`case-${project.id}`}
               className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--mint)] hover:opacity-80 transition-opacity"
             >
               <motion.span
@@ -142,6 +155,7 @@ export default function ProjectCard({ project, index }) {
             <AnimatePresence initial={false}>
               {caseStudyOpen && (
                 <motion.div
+                  id={`case-${project.id}`}
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
