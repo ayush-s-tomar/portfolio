@@ -17,6 +17,9 @@ A dark, glassmorphic portfolio for an AI Agent & RAG Developer, built to show sh
 | Hero | Positioning in one line, a live Three.js agent graph, and an animated agent-trace card (plan, search, reflect, loop, report) |
 | Projects | Shipped work, each with code and a live demo |
 | Evidence | Before/after eval results: LoRA verdict accuracy 17.7% to 88.5%, score error 32.03 to 5.39 points, LLM-judge score 7.1 to 9.3 |
+| Pipeline explorer | Click through AskMyDocs stage by stage: what broke, the fix, the result |
+| Ask terminal | Type commands like evals or project askmydocs; answers come from the site's own data |
+| Recruiter brief | One-screen summary with a copy button |
 | Incidents | Real production bugs and how they were found |
 | Stack, About, Contact | Skills, background, and ways to reach me |
 
