@@ -36,23 +36,29 @@ const cases = [
     linkLabel: 'view repo',
   },
   {
-    id: 'retrieval',
-    source: 'AskMyDocs, RAG',
-    title: 'Better chunks, better answers',
-    metric: 'Chunk match confidence (higher is better)',
-    unit: '%',
-    max: 100,
+    id: 'judge',
+    source: 'AskMyDocs, eval harness',
+    title: 'An eval that admits its own noise',
+    metric: 'Average LLM-judge score, 0 to 10, over 8 questions (higher is better)',
+    unit: '',
+    max: 10,
+    badge: '±1 run to run',
     bars: [
-      { label: 'Raw character slicing', value: 29 },
-      { label: 'Sentence-aware chunking', value: 62 },
+      { label: 'Run 1: original prompts', value: 7.1 },
+      { label: 'Run 2: same code, re-run', value: 8.1 },
+      { label: 'Run 3: one shared chat/eval prompt', value: 8.0 },
+      { label: 'Run 4: softer refusal wording', value: 8.4 },
+      { label: 'Run 5: exact-term question reworded', value: 8.9 },
+      { label: 'Run 6: same code, fresh upload', value: 9.3 },
     ],
-    note: 'Then a silent bug surfaced: queries were embedded as search_document instead of search_query, degrading every retrieval until measurement exposed it.',
-    href: 'https://github.com/ayush-s-tomar/intellect-docs-ai',
-    linkLabel: 'view repo',
+    note: 'Runs 1 and 2 ran identical code and differed by a full point, so read this as a rough 8 to 9 band, not a precise gain. Self-graded: the same model family answers and judges. Run 5 scored 7 of 8 questions.',
+    href: 'https://github.com/ayush-s-tomar/intellect-docs-ai#rag-quality-evaluation',
+    linkLabel: 'read the full eval notes',
   },
 ];
 
 function delta(c) {
+  if (c.badge) return c.badge;
   const first = c.bars[0].value;
   const last = c.bars[c.bars.length - 1].value;
   return c.lowerIsBetter
@@ -76,8 +82,7 @@ export default function Evidence() {
           Measured, not claimed.
         </h2>
         <p className="text-[var(--ink-muted)] leading-relaxed">
-          Every number here comes from an eval I built and ran on my own projects:
-          same test set, same inputs, before and after.
+          Numbers from evals I built and ran on my own projects, with their limits stated next to them.
         </p>
       </motion.div>
 
@@ -113,7 +118,7 @@ export default function Evidence() {
                         initial={{ width: reduce ? pct : 0 }}
                         whileInView={{ width: pct }}
                         viewport={{ once: true, margin: '-60px' }}
-                        transition={{ duration: 0.9, delay: 0.15 * i, ease: 'easeOut' }}
+                        transition={{ duration: 0.9, delay: 0.1 * i, ease: 'easeOut' }}
                       />
                     </div>
                   </li>
@@ -134,7 +139,7 @@ export default function Evidence() {
       </div>
 
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-[var(--ink-muted)]">
-        <span>Eval harness: LLM-as-judge plus keyword validation, gated in CI.</span>
+        <span>Eval harness: LLM-as-judge plus deterministic checks. CI runs 45 unit tests, lint and a build on every push.</span>
         <a
           href="https://intellect-docs-ai.vercel.app/eval"
           target="_blank" rel="noreferrer"

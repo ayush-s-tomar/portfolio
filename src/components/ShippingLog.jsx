@@ -7,15 +7,23 @@ const incidents = [
   },
   {
     title: 'Chunking looked fine until I measured it',
-    body: "AskMyDocs' chunk-match confidence was stuck at 29%. Traced it to raw character-slicing chunks with no sentence or word-boundary awareness. Rebuilt it section-aware and word-boundary-safe — confidence jumped to 62%.",
+    body: 'AskMyDocs chunking looked fine until I measured it. Raw character slicing put boundaries mid-sentence and mid-word, and a 512-character embedding cap silently dropped the back half of every ~800-character chunk. I rebuilt it sentence-aware with word-boundary-safe overlap and added a regression test.',
   },
   {
     title: 'A bug in the bug-catcher',
-    body: 'Built an LLM-as-judge eval harness to catch RAG regressions automatically. Then found the judge itself was scoring answers against a shorter context slice than the answer model actually saw — silently penalizing correct answers as unsupported.',
+    body: 'Built an LLM-as-judge eval harness to catch RAG regressions automatically. Then found the judge itself was scoring answers against a shorter context slice than the answer model actually saw, silently penalizing correct answers as unsupported.',
   },
   {
-    title: 'A reasoning model returned empty answers, silently',
-    body: 'On hard questions the answer model came back blank with no error. The reasoning model was spending its whole max_tokens budget on internal reasoning before writing a single word. Caught only after adding structured logging of finish_reason, then fixed by budgeting for reasoning tokens.',
+    title: 'Empty answers, and no error',
+    body: "On hard questions the reasoning model came back blank. max_tokens didn't leave room for its internal reasoning tokens, so the budget ran out before the answer started, and nothing threw. Structured logging of finish_reason on every call is what exposed it.",
+  },
+  {
+    title: 'Hybrid search that was secretly vector-only',
+    body: 'The full-text half of retrieval used websearch_to_tsquery, which ANDs every term. For a natural-language question that matches nothing, so retrieval quietly fell back to vector-only with no error. The similarity percentage on each source card was also a rank-based fusion score, not real similarity. I made the full-text leg OR its terms and switched the cards to real cosine similarity.',
+  },
+  {
+    title: 'Same code, a full point apart',
+    body: 'Runs 1 and 2 of my eval used identical code and scored 7.1 and 8.1. So I read the eval as a rough 8 to 9 band, not a benchmark, and only trust a change that fixes a question that failed every single time.',
   },
 ];
 
@@ -46,7 +54,7 @@ export default function ShippingLog() {
         transition={{ delay: 0.1 }}
         className="text-[var(--ink-muted)] max-w-2xl mb-14"
       >
-        Not a highlight reel — real incidents from real projects, and what fixing them actually looked like.
+        Not a highlight reel. Real incidents from real projects, and what fixing them actually looked like.
       </motion.p>
 
       <div className="grid md:grid-cols-2 gap-5">
