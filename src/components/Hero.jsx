@@ -12,6 +12,8 @@ function useIdleMount() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     if (navigator.connection?.saveData) return undefined;
+    // Phones get the lightweight hero: the 3D graph is skipped below 768px.
+    if (!window.matchMedia('(min-width: 768px)').matches) return undefined;
     const start = () => setReady(true);
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(start, { timeout: 1500 });
