@@ -53,23 +53,26 @@ npm run check-links  # verify every project URL in src/data.js
 Project content lives in `src/data.js`. Eval numbers on the page live in `src/components/Evidence.jsx` and the results strip, and should match the repos they come from.
 
 ## Project structure
+
+```
 src/
-  data.js project content and skills
+  data.js                         project content and skills
   components/
-    Hero, AgentGraph, AgentTrace hero, 3D agent graph, animated trace card
-    ProofStrip, Evidence headline results and the eval write-ups
-    Projects, ProjectCard project cards
-    PipelineExplorer AskMyDocs stage-by-stage walkthrough
-    ShippingLog incident log
-    Terminal, Brief ask terminal, recruiter brief
-    Nav, CommandPalette navigation and the Ctrl/Cmd+K palette
-    About, Skills, Contact about, stack and contact sections
+    Hero, AgentGraph, AgentTrace  hero, 3D agent graph, animated trace card
+    ProofStrip, Evidence          headline results and the eval write-ups
+    Projects, ProjectCard         project cards
+    PipelineExplorer              AskMyDocs stage-by-stage walkthrough
+    ShippingLog                   incident log
+    Terminal, Brief               ask terminal, recruiter brief
+    Nav, CommandPalette           navigation and the Ctrl/Cmd+K palette
+    About, Skills, Contact        about, stack and contact sections
     CustomCursor, ScrollProgress, GithubIcon
 scripts/
-  check-links.mjs weekly link check of the URLs in data.js
-  og-card.html source of the 1200x630 share card (public/og.png)
-vercel.json security headers, CSP, long-lived asset caching
-.github/ CI, link-check workflow, Dependabot config
+  check-links.mjs                 weekly link check of the URLs in data.js
+  og-card.html                    source of the 1200x630 share card (public/og.png)
+vercel.json                       security headers, CSP, long-lived asset caching
+.github/                          CI, link-check workflow, Dependabot config
+```
 
 ## Security and quality
 
