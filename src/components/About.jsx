@@ -23,17 +23,18 @@ export default function About() {
           className="space-y-5 text-[var(--ink-muted)] leading-relaxed text-lg"
         >
           <p>
-            I'm a final-year B.Tech IT student at MITS Gwalior, but most of what
-            I've learned about building AI systems came from shipping — each
-            project taken from an idea to a live URL.
+            I'm a final-year B.Tech IT student at MITS Gwalior, graduating in 2027.
+            Most of what I know about building AI systems came from shipping: each
+            project went from an idea to a live URL, and most of the lessons came
+            from what broke on the way.
           </p>
           <p>
-            My focus is <span className="text-[var(--ink)]">multi-agent orchestration</span> —
-            LangGraph and CrewAI systems that research, score, and act — paired with{' '}
-            <span className="text-[var(--ink)]">RAG pipelines</span> that hold up
-            under real documents, not just clean demo PDFs. I debug production
-            issues (Supabase cold starts, Groq model decommissions, chunking
-            accuracy) the same way I design features: methodically, with metrics.
+            My focus is <span className="text-[var(--ink)]">multi-agent orchestration</span>,
+            LangGraph and CrewAI systems that research, score and act, paired with{' '}
+            <span className="text-[var(--ink)]">RAG pipelines</span> that hold up on
+            real documents, not clean demo PDFs. I measure what I build: I wrote an
+            LLM-judge eval for AskMyDocs, found a bug in the judge itself, and report
+            its run-to-run noise (about a point) next to the score.
           </p>
           <p>
             Currently freelancing on multi-agent systems and RAG builds while
