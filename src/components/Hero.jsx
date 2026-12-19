@@ -4,6 +4,7 @@ import { ArrowDown, FileText } from 'lucide-react';
 import GithubIcon from './GithubIcon';
 import AgentTrace from './AgentTrace';
 import GraphBoundary from './GraphBoundary';
+import { results } from '../results';
 
 // Separate chunk, mounted only once the browser is idle, never on data-saver
 // connections and never on screens narrower than 768px.
@@ -55,7 +56,7 @@ export default function Hero() {
         </motion.p>
 
         {/* LCP element: rendered visible immediately, no entrance animation. */}
-        <h1 className="font-display font-semibold text-5xl sm:text-6xl md:text-7xl leading-[1.05] tracking-tight max-w-4xl">
+        <h1 className="font-display font-semibold text-[2.65rem] sm:text-6xl md:text-7xl leading-[1.02] sm:leading-[1.05] tracking-tight max-w-4xl">
           I build AI agents<br />that <span className="text-[var(--mint)]">actually ship.</span>
         </h1>
 
@@ -74,27 +75,28 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.7 }}
-          className="mt-9 flex flex-wrap items-center gap-4"
+          className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4"
         >
           <a
             href="#work"
-            className={'inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--ink)] text-[var(--bg)] font-medium text-sm hover:scale-[1.03] transition-transform ' + focus}
+            className={'inline-flex items-center gap-2 px-4 sm:px-6 py-3 rounded-full bg-[var(--ink)] text-[var(--bg)] font-medium text-sm hover:scale-[1.03] transition-transform ' + focus}
           >
             View projects <ArrowDown size={16} />
           </a>
           <a
             href="/resume.pdf"
             target="_blank" rel="noreferrer"
-            className={'inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-sm font-medium hover:border-white/30 transition-colors ' + focus}
+            className={'inline-flex items-center gap-2 px-4 sm:px-6 py-3 rounded-full glass text-sm font-medium hover:border-white/30 transition-colors ' + focus}
           >
             <FileText size={16} /> Resume
           </a>
           <a
             href="https://github.com/ayush-s-tomar"
             target="_blank" rel="noreferrer"
-            className={'inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-sm font-medium hover:border-white/30 transition-colors ' + focus}
+            aria-label="GitHub profile"
+            className={'inline-flex items-center gap-2 px-4 sm:px-6 py-3 rounded-full glass text-sm font-medium hover:border-white/30 transition-colors ' + focus}
           >
-            <GithubIcon size={16} /> GitHub
+            <GithubIcon size={16} /> <span className="hidden sm:inline">GitHub</span>
           </a>
         </motion.div>
 
@@ -110,7 +112,7 @@ export default function Hero() {
           </p>
           <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-[var(--ink-muted)]">
             <span>RAG with a built-in LLM-judge eval</span>
-            <span>LoRA fine-tune: 17.7% to 88.5% verdict accuracy</span>
+            <span>LoRA fine-tune: {results.lora.zeroShotAccuracy}% to {results.lora.fineTunedAccuracy}% verdict accuracy</span>
             <span>NPTEL Elite, Top 5% (IIT Kanpur)</span>
           </div>
         </motion.div>

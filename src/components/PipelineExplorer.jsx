@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ExternalLink } from 'lucide-react';
+import { results } from '../results';
 
 // Every stage mirrors the AskMyDocs repo README (Engineering decisions + Eval sections).
 const stages = [
@@ -47,10 +48,10 @@ const stages = [
     id: 'judge',
     label: 'Judge',
     title: 'Evaluation',
-    does: 'An LLM judge scores each answer 0 to 10, and deterministic checks run without any LLM.',
+    does: `An LLM judge scores each answer 0 to 10 across ${results.rag.questions} questions, and deterministic checks run without any LLM.`,
     problem: 'The judge saw a truncated slice of the context, so it penalised correct answers as unsupported.',
     fix: 'The judge now sees exactly what the answerer saw, and a lazy "not found" only scores high on the deliberate grounding probe.',
-    outcome: 'The eval is a public dashboard anyone can run. Scores vary about a point between identical runs, so I read it as a band, not a benchmark.',
+    outcome: `The eval is a public dashboard anyone can run. Scores vary about ${results.rag.runToRunNoise} point between identical runs, so I read it as a band, not a benchmark.`,
   },
 ];
 

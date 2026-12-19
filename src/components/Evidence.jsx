@@ -1,19 +1,19 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
+import { results } from '../results';
 
-// Numbers come from my own eval runs. Keep in sync with data.js and the repos.
 const cases = [
   {
     id: 'verdict',
     source: 'Resume Screener, LoRA',
     title: 'Fine-tuning fixed judgment, not format',
-    metric: 'Verdict accuracy on 96 held-out examples (higher is better)',
+    metric: `Verdict accuracy on ${results.lora.evalExamples} held-out examples (higher is better)`,
     unit: '%',
     max: 100,
     bars: [
-      { label: 'Base model, zero-shot', value: 17.7 },
-      { label: 'Zero-shot with rubric in prompt', value: 18.8 },
-      { label: 'LoRA fine-tuned (0.44% of weights)', value: 88.5 },
+      { label: 'Base model, zero-shot', value: results.lora.zeroShotAccuracy },
+      { label: 'Zero-shot with rubric in prompt', value: results.lora.promptedAccuracy },
+      { label: `LoRA fine-tuned (${results.lora.trainedWeightPercent}% of weights)`, value: results.lora.fineTunedAccuracy },
     ],
     note: 'Both versions return valid JSON, and the rubric alone barely moved the needle. Only the adapter made the right call.',
     href: 'https://github.com/ayush-s-tomar/resume-screener-lora',
@@ -28,8 +28,8 @@ const cases = [
     max: 35,
     lowerIsBetter: true,
     bars: [
-      { label: 'Base model, zero-shot', value: 32.03 },
-      { label: 'LoRA fine-tuned', value: 5.39 },
+      { label: 'Base model, zero-shot', value: results.lora.baselineMeanAbsoluteError },
+      { label: 'LoRA fine-tuned', value: results.lora.fineTunedMeanAbsoluteError },
     ],
     note: 'Same base model, same examples. The adapter does not just format the answer, it estimates the score better.',
     href: 'https://github.com/ayush-s-tomar/resume-screener-lora',
@@ -39,19 +39,15 @@ const cases = [
     id: 'judge',
     source: 'AskMyDocs, eval harness',
     title: 'An eval that admits its own noise',
-    metric: 'Average LLM-judge score, 0 to 10, over 8 questions (higher is better)',
+    metric: `Average LLM-judge score, 0 to 10, over ${results.rag.questions} questions (higher is better)`,
     unit: '',
     max: 10,
-    badge: '±1 run to run',
-    bars: [
-      { label: 'Run 1: original prompts', value: 7.1 },
-      { label: 'Run 2: same code, re-run', value: 8.1 },
-      { label: 'Run 3: one shared chat/eval prompt', value: 8.0 },
-      { label: 'Run 4: softer refusal wording', value: 8.4 },
-      { label: 'Run 5: exact-term question reworded', value: 8.9 },
-      { label: 'Run 6: same code, fresh upload', value: 9.3 },
-    ],
-    note: 'Runs 1 and 2 ran identical code and differed by a full point, so read this as a rough 8 to 9 band, not a precise gain. Self-graded: the same model family answers and judges. Run 5 scored 7 of 8 questions.',
+    badge: `±${results.rag.runToRunNoise} run to run`,
+    bars: results.rag.runScores.map((value, i) => ({
+      label: ['Run 1: original prompts', 'Run 2: same code, re-run', 'Run 3: one shared chat/eval prompt', 'Run 4: softer refusal wording', 'Run 5: exact-term question reworded', 'Run 6: same code, fresh upload'][i],
+      value,
+    })),
+    note: `Runs 1 and 2 ran identical code and differed by ${Math.abs(results.rag.runScores[1] - results.rag.runScores[0]).toFixed(1)} point, so read this as a rough band, not a precise gain. Self-graded: the same model family answers and judges. Run 5 scored ${results.rag.runScores[4]} of ${results.rag.questions} questions.`,
     href: 'https://github.com/ayush-s-tomar/intellect-docs-ai#rag-quality-evaluation',
     linkLabel: 'read the full eval notes',
   },
@@ -139,7 +135,7 @@ export default function Evidence() {
       </div>
 
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-[var(--ink-muted)]">
-        <span>Eval harness: LLM-as-judge plus deterministic checks. CI runs 45 unit tests, lint and a build on every push.</span>
+        <span>Eval harness: LLM-as-judge plus deterministic checks. CI runs {results.askMyDocs.unitTests} unit tests, lint and a build on every push.</span>
         <a
           href="https://intellect-docs-ai.vercel.app/eval"
           target="_blank" rel="noreferrer"

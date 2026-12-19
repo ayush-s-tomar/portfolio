@@ -1,119 +1,146 @@
-import { useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Vector3 } from 'three';
+import { useEffect, useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 
-const NODES_DESKTOP = 42; // drop these first if you see frame drops
-const NODES_MOBILE = 26;
-const CONNECT_DIST = 2.6;
-const CONNECT_DIST_SQ = CONNECT_DIST * CONNECT_DIST;
-const LINES_PER_NODE = 8;
-const BOUNDS = { x: 5, y: 3, z: 2 };
+const NODE_COUNT = 42;
+const MAX_LINK_DISTANCE = 0.48;
+const BOUNDS = { x: 0.9, y: 0.72, z: 0.48 };
 
-const rand = (spread) => (Math.random() - 0.5) * spread;
+function makeNodes() {
+  // Seeded placement keeps the hero composition stable across visits and tests.
+  let seed = 23;
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
 
-function Graph({ count }) {
-  const groupRef = useRef();
-  const pointsRef = useRef();
-  const linesRef = useRef();
-
-  const nodes = useMemo(
-    () =>
-      Array.from({ length: count }, () => ({
-        pos: new Vector3(rand(10), rand(6), rand(4)),
-        vel: new Vector3(rand(0.004), rand(0.004), rand(0.004)),
-      })),
-    [count]
-  );
-
-  const maxLines = count * LINES_PER_NODE;
-  const positions = useMemo(() => new Float32Array(count * 3), [count]);
-  const linePositions = useMemo(() => new Float32Array(maxLines * 2 * 3), [maxLines]);
-
-  useFrame((state) => {
-    const t = state.clock.elapsedTime;
-
-    for (let i = 0; i < count; i++) {
-      const { pos, vel } = nodes[i];
-      pos.add(vel);
-      if (Math.abs(pos.x) > BOUNDS.x) vel.x *= -1;
-      if (Math.abs(pos.y) > BOUNDS.y) vel.y *= -1;
-      if (Math.abs(pos.z) > BOUNDS.z) vel.z *= -1;
-      positions[i * 3] = pos.x;
-      positions[i * 3 + 1] = pos.y;
-      positions[i * 3 + 2] = pos.z;
-    }
-    if (pointsRef.current) pointsRef.current.geometry.attributes.position.needsUpdate = true;
-
-    let lineIdx = 0;
-    for (let i = 0; i < count && lineIdx < maxLines; i++) {
-      for (let j = i + 1; j < count && lineIdx < maxLines; j++) {
-        if (nodes[i].pos.distanceToSquared(nodes[j].pos) < CONNECT_DIST_SQ) {
-          const o = lineIdx * 6;
-          linePositions[o] = nodes[i].pos.x;
-          linePositions[o + 1] = nodes[i].pos.y;
-          linePositions[o + 2] = nodes[i].pos.z;
-          linePositions[o + 3] = nodes[j].pos.x;
-          linePositions[o + 4] = nodes[j].pos.y;
-          linePositions[o + 5] = nodes[j].pos.z;
-          lineIdx++;
-        }
-      }
-    }
-    // Stale tail entries are never drawn, so no need to zero them: drawRange covers it.
-    if (linesRef.current) {
-      linesRef.current.geometry.attributes.position.needsUpdate = true;
-      linesRef.current.geometry.setDrawRange(0, lineIdx * 2);
-    }
-
-    if (groupRef.current) {
-      groupRef.current.rotation.y = Math.sin(t * 0.05) * 0.15;
-      groupRef.current.rotation.x = Math.cos(t * 0.04) * 0.06;
-    }
-  });
-
-  return (
-    <group ref={groupRef}>
-      <points ref={pointsRef}>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
-        </bufferGeometry>
-        <pointsMaterial color="#29f6c6" size={0.065} sizeAttenuation transparent opacity={0.85} />
-      </points>
-      <lineSegments ref={linesRef}>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" count={maxLines * 2} array={linePositions} itemSize={3} />
-        </bufferGeometry>
-        <lineBasicMaterial color="#6c7bff" transparent opacity={0.22} />
-      </lineSegments>
-    </group>
-  );
+  return Array.from({ length: NODE_COUNT }, () => ({
+    x: (random() - 0.5) * BOUNDS.x * 2,
+    y: (random() - 0.5) * BOUNDS.y * 2,
+    z: (random() - 0.5) * BOUNDS.z * 2,
+    vx: (random() - 0.5) * 0.045,
+    vy: (random() - 0.5) * 0.035,
+    vz: (random() - 0.5) * 0.025,
+  }));
 }
 
 export default function AgentGraph() {
-  const ref = useRef(null);
-  const inView = useInView(ref);
+  const hostRef = useRef(null);
+  const canvasRef = useRef(null);
+  const inView = useInView(hostRef);
   const reduceMotion = useReducedMotion();
-  const [count] = useState(() =>
-    typeof window !== 'undefined' && window.innerWidth < 640 ? NODES_MOBILE : NODES_DESKTOP
-  );
 
-  // 'demand' renders a single static frame. Used when the visitor prefers
-  // reduced motion, and while the hero is scrolled out of view (saves GPU).
-  const frameloop = inView && !reduceMotion ? 'always' : 'demand';
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const host = hostRef.current;
+    const context = canvas?.getContext('2d', { alpha: true });
+    if (!canvas || !host || !context) return undefined;
+
+    const nodes = makeNodes();
+    let width = 0;
+    let height = 0;
+    let frameId = 0;
+    let previousTime = 0;
+
+    const resize = () => {
+      const bounds = host.getBoundingClientRect();
+      width = bounds.width;
+      height = bounds.height;
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    };
+
+    const draw = (time) => {
+      const elapsed = previousTime ? Math.min((time - previousTime) / 1000, 0.04) : 0;
+      previousTime = time;
+      const animate = inView && !reduceMotion;
+
+      if (animate) {
+        nodes.forEach((node) => {
+          node.x += node.vx * elapsed;
+          node.y += node.vy * elapsed;
+          node.z += node.vz * elapsed;
+          if (Math.abs(node.x) > BOUNDS.x) node.vx *= -1;
+          if (Math.abs(node.y) > BOUNDS.y) node.vy *= -1;
+          if (Math.abs(node.z) > BOUNDS.z) node.vz *= -1;
+        });
+      }
+
+      context.clearRect(0, 0, width, height);
+      const angleY = animate ? Math.sin(time * 0.00005) * 0.15 : 0;
+      const angleX = animate ? Math.cos(time * 0.00004) * 0.06 : 0;
+      const cosY = Math.cos(angleY);
+      const sinY = Math.sin(angleY);
+      const cosX = Math.cos(angleX);
+      const sinX = Math.sin(angleX);
+      const points = nodes.map((node) => {
+        const rotatedX = node.x * cosY + node.z * sinY;
+        const rotatedZ = -node.x * sinY + node.z * cosY;
+        const rotatedY = node.y * cosX - rotatedZ * sinX;
+        const perspective = 1 / (1 + rotatedZ * 0.12);
+        return {
+          x: width / 2 + rotatedX * width * 0.47 * perspective,
+          y: height / 2 + rotatedY * height * 0.46 * perspective,
+        };
+      });
+
+      context.beginPath();
+      context.strokeStyle = 'rgba(108, 123, 255, 0.3)';
+      context.lineWidth = 0.9;
+      let links = 0;
+      const maxLinks = NODE_COUNT * 8;
+      for (let i = 0; i < nodes.length && links < maxLinks; i += 1) {
+        for (let j = i + 1; j < nodes.length && links < maxLinks; j += 1) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dz = nodes[i].z - nodes[j].z;
+          if (dx * dx + dy * dy + dz * dz > MAX_LINK_DISTANCE * MAX_LINK_DISTANCE) continue;
+          context.moveTo(points[i].x, points[i].y);
+          context.lineTo(points[j].x, points[j].y);
+          links += 1;
+        }
+      }
+      context.stroke();
+
+      context.fillStyle = 'rgba(41, 246, 198, 0.82)';
+      points.forEach((point) => {
+        context.beginPath();
+        context.arc(point.x, point.y, 1.7, 0, Math.PI * 2);
+        context.fill();
+      });
+
+      if (animate) frameId = window.requestAnimationFrame(draw);
+    };
+
+    const resizeAndRedraw = () => {
+      resize();
+      if (!inView || reduceMotion) draw(0);
+    };
+
+    resize();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resizeAndRedraw);
+    observer?.observe(host);
+    window.addEventListener('resize', resizeAndRedraw);
+    draw(0);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      observer?.disconnect();
+      window.removeEventListener('resize', resizeAndRedraw);
+    };
+  }, [inView, reduceMotion]);
 
   return (
     <motion.div
-      ref={ref}
+      ref={hostRef}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 1 }}
+      transition={{ duration: 0.8 }}
       className="absolute inset-0"
       aria-hidden="true"
     >
-      <Canvas camera={{ position: [0, 0, 7], fov: 55 }} dpr={[1, 1.5]} frameloop={frameloop}>
-        <Graph count={count} />
-      </Canvas>
+      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </motion.div>
   );
 }
