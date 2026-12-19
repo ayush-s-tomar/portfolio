@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { results } from '../results';
 
 export default function About() {
   return (
@@ -34,7 +35,7 @@ export default function About() {
             <span className="text-[var(--ink)]">RAG pipelines</span> that hold up on
             real documents, not clean demo PDFs. I measure what I build: I wrote an
             LLM-judge eval for AskMyDocs, found a bug in the judge itself, and report
-            its run-to-run noise (about a point) next to the score.
+            its run-to-run noise (about {results.rag.runToRunNoise} point) next to the score.
           </p>
           <p>
             Currently freelancing on multi-agent systems and RAG builds while

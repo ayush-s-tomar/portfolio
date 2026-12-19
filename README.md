@@ -16,7 +16,7 @@ A dark, glassmorphic portfolio for an AI Agent & RAG Developer, built to show sh
 
 | Section | What it shows |
 |---|---|
-| Hero | Positioning in one line, an interactive Three.js agent graph on screens 768px and wider, and an animated agent-trace card on wide screens (plan, search, reflect, loop, report) |
+| Hero | Positioning in one line, a lightweight animated canvas agent graph on screens 768px and wider, and an animated agent-trace card on wide screens (plan, search, reflect, loop, report) |
 | Results strip | Four headline results: LoRA verdict accuracy, score error, LLM-judge score, unit tests |
 | Projects | Shipped work, each with code and a live demo |
 | Evidence | Before/after eval results: LoRA verdict accuracy 17.7% to 88.5%, score error 32.03 to 5.39 points, LLM-judge score 7.1 to 9.3 over six runs, with the run-to-run noise stated |
@@ -31,7 +31,7 @@ A dark, glassmorphic portfolio for an AI Agent & RAG Developer, built to show sh
 | Layer | Tech |
 |---|---|
 | Frontend | React 19, Vite, Tailwind CSS v4 |
-| Motion | Framer Motion, Three.js via React Three Fiber |
+| Motion | Framer Motion, native Canvas 2D agent graph |
 | Fonts | Inter, Space Grotesk, JetBrains Mono, self-hosted via Fontsource |
 | Quality | oxlint, GitHub Actions, Dependabot |
 | Analytics | Vercel Web Analytics |
@@ -45,12 +45,13 @@ Requires Node 20.19+.
 npm install
 npm run dev          # http://localhost:5173
 npm run lint         # oxlint
+npm test             # component interaction and metric consistency tests
 npm run build        # output in dist/
 npm run preview      # serve the production build
 npm run check-links  # verify every project URL in src/data.js
 ```
 
-Project content lives in `src/data.js`. Eval numbers on the page live in `src/components/Evidence.jsx` and the results strip, and should match the repos they come from.
+Project content lives in `src/data.js`. Evaluation figures are defined once in `src/results.js` and reused by the cards, results strip, evidence, pipeline and terminal. Tests check that the static README and HTML metadata stay aligned with those figures.
 
 ## Project structure
 
@@ -58,7 +59,8 @@ Project content lives in `src/data.js`. Eval numbers on the page live in `src/co
 src/
   data.js                         project content and skills
   components/
-    Hero, AgentGraph, AgentTrace  hero, 3D agent graph, animated trace card
+    Hero, AgentGraph, AgentTrace  hero, lightweight canvas graph, animated trace card
+  results.js                       canonical evaluation figures
     ProofStrip, Evidence          headline results and the eval write-ups
     Projects, ProjectCard         project cards
     PipelineExplorer              AskMyDocs stage-by-stage walkthrough
@@ -76,9 +78,9 @@ vercel.json                       security headers, CSP, long-lived asset cachin
 
 ## Security and quality
 
-- **CI on every push:** lint, build, and an `npm audit` of production dependencies.
+- **CI on every push:** interaction tests, lint, build, and an `npm audit` of production dependencies.
 - **Weekly link check** of every project URL, because the demos run on free tiers that sleep or move.
-- **Dependabot** runs weekly. The React packages are grouped and kept on the 19.3 line, the newest range `@react-three/fiber` supports.
+- **Dependabot** runs weekly. React packages are grouped for coordinated updates.
 - **Headers:** `vercel.json` sets an enforced Content-Security-Policy, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and `Cross-Origin-Opener-Policy`. Vercel adds HSTS. Hashed assets are cached immutably.
 - **Self-hosted fonts:** no third-party font requests, and the CSP allows none.
 - **Branch protection:** `main` cannot be deleted or force-pushed.
@@ -86,10 +88,10 @@ vercel.json                       security headers, CSP, long-lived asset cachin
 
 ## Notes
 
-- **Performance:** the 3D graph is its own lazy-loaded chunk. It mounts only once the browser is idle, is skipped on screens narrower than 768px and on data-saver connections, and pauses while scrolled out of view.
+- **Performance:** the canvas graph is its own lazy-loaded chunk. It mounts only once the browser is idle, is skipped on screens narrower than 768px and on data-saver connections, and pauses while scrolled out of view.
 - **Accessibility:** with `prefers-reduced-motion` set, the graph renders as a single static frame and entrance animations are disabled. There is a skip link, and the command palette supports full keyboard navigation.
 - **No backend:** fully static, deployed as a single Vite build.
-- **Resilience:** the 3D graph sits behind an error boundary, so a browser without WebGL still gets the full page. A `<noscript>` fallback carries the name, role, key results and links for visitors and crawlers without JavaScript.
+- **Resilience:** the decorative graph sits behind an error boundary, so a browser without a 2D canvas still gets the full page. A `<noscript>` fallback carries the name, role, key results and links for visitors and crawlers without JavaScript.
 - **Project links are third-party free-tier deployments** (Streamlit Cloud, Render, Vercel). They sleep or move independently of this site. The link check catches dead URLs but not apps that load and then fail on first use, so click through each demo before sharing the site.
 
 ## License

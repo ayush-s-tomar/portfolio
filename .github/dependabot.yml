@@ -12,17 +12,6 @@ updates:
           - "react-dom"
           - "@types/react"
           - "@types/react-dom"
-    ignore:
-      # @react-three/fiber 9.x declares peer react ">=19 <19.4" (9.8.2), so the 19.3 line is the newest it supports.
-      # Remove these rules once fiber supports React 19.4.
-      - dependency-name: "react"
-        update-types: ["version-update:semver-minor", "version-update:semver-major"]
-      - dependency-name: "react-dom"
-        update-types: ["version-update:semver-minor", "version-update:semver-major"]
-      - dependency-name: "@types/react"
-        update-types: ["version-update:semver-minor", "version-update:semver-major"]
-      - dependency-name: "@types/react-dom"
-        update-types: ["version-update:semver-minor", "version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

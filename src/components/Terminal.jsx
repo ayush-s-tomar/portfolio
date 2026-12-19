@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { projects, skills } from '../data';
+import { results } from '../results';
 
 const EMAIL = 'ayushsinghtomar22@gmail.com';
 const chips = ['help', 'whoami', 'projects', 'evals', 'bugs', 'hire'];
@@ -53,11 +54,12 @@ function respond(raw) {
     case 'evals':
       return {
         out: [
-          'Resume Screener (LoRA, 96 held-out examples)',
-          '  verdict accuracy   17.7% zero-shot -> 88.5% fine-tuned',
-          '  mean score error   32.03 pts -> 5.39 pts',
-          'AskMyDocs (RAG, LLM judge, 8 questions, self-graded)',
-          '  judge score        7.1 (run 1) -> 9.3 (run 6), about +/-1 between identical runs',
+          `Resume Screener (LoRA, ${results.lora.evalExamples} held-out examples)`,
+          `  verdict accuracy   ${results.lora.zeroShotAccuracy}% zero-shot -> ${results.lora.fineTunedAccuracy}% fine-tuned`,
+          `  mean score error   ${results.lora.baselineMeanAbsoluteError} pts -> ${results.lora.fineTunedMeanAbsoluteError} pts`,
+          `AskMyDocs (RAG, LLM judge, ${results.rag.questions} questions, self-graded)`,
+          `  judge score        ${results.rag.firstRunScore} (run 1) -> ${results.rag.latestRunScore} (run ${results.rag.runCount}), about +/-${results.rag.runToRunNoise} between identical runs`,
+          `  unit tests         ${results.askMyDocs.unitTests} in CI`,
           'live dashboard: https://intellect-docs-ai.vercel.app/eval',
         ],
       };

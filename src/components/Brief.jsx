@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Copy, FileText, Mail } from 'lucide-react';
+import { results } from '../results';
 
 const EMAIL = 'ayushsinghtomar22@gmail.com';
 
@@ -12,8 +13,8 @@ const rows = [
 ];
 
 const proof = [
-  'LoRA fine-tune: verdict accuracy 17.7% to 88.5% on 96 held-out examples',
-  'RAG: hybrid retrieval, a built-in LLM-judge eval (7.1 to 9.3 over six runs), and 45 unit tests in CI',
+  `LoRA fine-tune: verdict accuracy ${results.lora.zeroShotAccuracy}% to ${results.lora.fineTunedAccuracy}% on ${results.lora.evalExamples} held-out examples`,
+  `RAG: hybrid retrieval, a built-in LLM-judge eval (${results.rag.firstRunScore} to ${results.rag.latestRunScore} over ${results.rag.runCount} runs), and ${results.askMyDocs.unitTests} unit tests in CI`,
   'Built an LLM-as-judge harness, then found and fixed a bug in the judge itself',
 ];
 

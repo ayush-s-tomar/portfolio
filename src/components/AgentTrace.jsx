@@ -18,7 +18,7 @@ export default function AgentTrace() {
       <motion.div
         initial={{ opacity: 0, y: reduce ? 0 : 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: reduce ? 0 : 1.1, duration: 0.7 }}
+        transition={{ delay: reduce ? 0 : 0.2, duration: 0.45 }}
         className="rounded-2xl glass overflow-hidden"
       >
         <div className="flex items-center gap-2 px-4 py-3 border-b border-[var(--glass-border)]">
@@ -30,7 +30,7 @@ export default function AgentTrace() {
               key={s.tag}
               initial={{ opacity: 0, x: reduce ? 0 : -8 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: reduce ? 0 : 1.6 + i * 0.8, duration: 0.4 }}
+              transition={{ delay: reduce ? 0 : 0.3 + i * 0.22, duration: 0.28 }}
               className="flex gap-3"
             >
               <span className="w-16 shrink-0" style={{ color: s.color }}>{s.tag}</span>

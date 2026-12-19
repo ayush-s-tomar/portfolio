@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { results } from '../results';
 
 const incidents = [
   {
@@ -23,7 +24,7 @@ const incidents = [
   },
   {
     title: 'Same code, a full point apart',
-    body: 'Runs 1 and 2 of my eval used identical code and scored 7.1 and 8.1. So I read the eval as a rough 8 to 9 band, not a benchmark, and only trust a change that fixes a question that failed every single time.',
+    body: `Runs 1 and 2 of my eval used identical code and scored ${results.rag.runScores[0]} and ${results.rag.runScores[1]}. So I read the eval as a rough band, not a benchmark, and only trust a change that fixes a question that failed every single time.`,
   },
 ];
 
