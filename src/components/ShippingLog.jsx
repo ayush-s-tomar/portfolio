@@ -30,14 +30,7 @@ const incidents = [
 export default function ShippingLog() {
   return (
     <section id="shipping-log" className="relative py-28 px-6 max-w-6xl mx-auto">
-      <motion.p
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="font-mono text-sm text-[var(--mint)] mb-3"
-      >
-        $ tail -f incidents.log
-      </motion.p>
+      <p className="eyebrow">Incidents</p>
       <motion.h2
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -65,7 +58,6 @@ export default function ShippingLog() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.5, delay: (i % 2) * 0.08, ease: 'easeOut' }}
-            whileHover={{ y: -4 }}
             className="rounded-2xl glass p-6 border border-[var(--glass-border)] hover:border-[var(--mint)] transition-colors duration-300"
           >
             <div className="flex items-start gap-3">

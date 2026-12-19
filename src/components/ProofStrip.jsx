@@ -28,31 +28,25 @@ function CountUp({ to, decimals, suffix }) {
   return (
     <span ref={ref} className="tabular-nums">
       {n.toFixed(decimals)}
-      {suffix}
+      <span className="text-[var(--mint)] text-2xl md:text-3xl">{suffix}</span>
     </span>
   );
 }
 
 export default function ProofStrip() {
   return (
-    <section aria-label="Key results" className="relative px-6 pt-4 pb-20 max-w-6xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-      >
-        <p className="font-mono text-xs text-[var(--ink-muted)] mb-4">
-          $ ./results --summary <span># measured on my own eval sets</span>
-        </p>
-        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <section aria-label="Key results" data-strip="ruled" className="relative px-6 pt-4 pb-20 max-w-6xl mx-auto">
+      <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+        <p className="eyebrow">Results</p>
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--glass-border)] border-y border-[var(--glass-border)]">
           {stats.map((s) => (
-            <li key={s.label} className="glass rounded-2xl p-5">
-              <p aria-hidden="true" className="font-display text-4xl md:text-5xl font-semibold text-gradient">
+            <li key={s.label} className="bg-[var(--bg)] p-5 md:p-6">
+              <p aria-hidden="true" className="font-display text-4xl md:text-5xl font-semibold">
                 <CountUp to={s.value} decimals={s.decimals} suffix={s.suffix} />
               </p>
               <p className="sr-only">{s.value}{s.suffix} {s.label}</p>
               <p className="mt-2 text-sm text-[var(--ink)]">{s.label}</p>
-              <p className="mt-1 font-mono text-[11px] text-[var(--ink-muted)]">{s.sub}</p>
+              <p className="mt-1 text-xs text-[var(--ink-muted)]">{s.sub}</p>
             </li>
           ))}
         </ul>

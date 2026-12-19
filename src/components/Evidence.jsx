@@ -77,7 +77,7 @@ export default function Evidence() {
         viewport={{ once: true }}
         className="mb-12 max-w-2xl"
       >
-        <p className="font-mono text-sm text-[var(--mint)] mb-3">$ ./evals --run</p>
+        <p className="eyebrow">Evidence</p>
         <h2 className="font-display font-semibold text-4xl md:text-5xl tracking-tight mb-4">
           Measured, not claimed.
         </h2>
@@ -114,7 +114,7 @@ export default function Evidence() {
                     </div>
                     <div className="h-2 rounded-full bg-white/10 overflow-hidden" aria-hidden="true">
                       <motion.div
-                        className={'h-full rounded-full ' + (winner ? 'bg-gradient-to-r from-[var(--mint)] to-[var(--violet)]' : 'bg-white/30')}
+                        className={'h-full rounded-full ' + (winner ? 'bg-[var(--mint)]' : 'bg-white/30')}
                         initial={{ width: reduce ? pct : 0 }}
                         whileInView={{ width: pct }}
                         viewport={{ once: true, margin: '-60px' }}

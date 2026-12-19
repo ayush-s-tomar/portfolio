@@ -79,7 +79,7 @@ export default function PipelineExplorer() {
         viewport={{ once: true }}
         className="mb-10 max-w-2xl"
       >
-        <p className="font-mono text-sm text-[var(--mint)] mb-3">$ ./trace --askmydocs</p>
+        <p className="eyebrow">Pipeline</p>
         <h2 className="font-display font-semibold text-4xl md:text-5xl tracking-tight mb-4">
           Where it broke, stage by stage.
         </h2>
@@ -134,7 +134,7 @@ export default function PipelineExplorer() {
             <dd className="text-sm leading-relaxed">{stage.problem}</dd>
           </div>
           <div>
-            <dt className="font-mono text-xs text-[var(--violet)] mb-1">the fix</dt>
+            <dt className="font-mono text-xs text-[var(--ink-muted)] mb-1">the fix</dt>
             <dd className="text-sm leading-relaxed">{stage.fix}</dd>
           </div>
           <div>
