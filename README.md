@@ -78,7 +78,7 @@ vercel.json                       security headers, CSP, long-lived asset cachin
 
 - **CI on every push:** lint, build, and an `npm audit` of production dependencies.
 - **Weekly link check** of every project URL, because the demos run on free tiers that sleep or move.
-- **Dependabot** runs weekly. The React packages are grouped and held below 19.3 while `@react-three/fiber`'s peer range requires it.
+- **Dependabot** runs weekly. The React packages are grouped and kept on the 19.3 line, the newest range `@react-three/fiber` supports.
 - **Headers:** `vercel.json` sets an enforced Content-Security-Policy, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and `Cross-Origin-Opener-Policy`. Vercel adds HSTS. Hashed assets are cached immutably.
 - **Self-hosted fonts:** no third-party font requests, and the CSP allows none.
 - **Branch protection:** `main` cannot be deleted or force-pushed.
@@ -89,6 +89,7 @@ vercel.json                       security headers, CSP, long-lived asset cachin
 - **Performance:** the 3D graph is its own lazy-loaded chunk. It mounts only once the browser is idle, is skipped on screens narrower than 768px and on data-saver connections, and pauses while scrolled out of view.
 - **Accessibility:** with `prefers-reduced-motion` set, the graph renders as a single static frame and entrance animations are disabled. There is a skip link, and the command palette supports full keyboard navigation.
 - **No backend:** fully static, deployed as a single Vite build.
+- **Resilience:** the 3D graph sits behind an error boundary, so a browser without WebGL still gets the full page. A `<noscript>` fallback carries the name, role, key results and links for visitors and crawlers without JavaScript.
 - **Project links are third-party free-tier deployments** (Streamlit Cloud, Render, Vercel). They sleep or move independently of this site. The link check catches dead URLs but not apps that load and then fail on first use, so click through each demo before sharing the site.
 
 ## License
