@@ -165,7 +165,7 @@ export default function Terminal() {
         viewport={{ once: true }}
         className="mb-10 max-w-2xl"
       >
-        <p className="font-mono text-sm text-[var(--mint)] mb-3">$ ./ask --portfolio</p>
+        <p className="eyebrow">Ask</p>
         <h2 className="font-display font-semibold text-4xl md:text-5xl tracking-tight mb-4">Don't scroll. Ask.</h2>
         <p className="text-[var(--ink-muted)] leading-relaxed">
           Answers come straight from this site's own project data, no backend and no guessing. Try{' '}
@@ -176,10 +176,7 @@ export default function Terminal() {
 
       <div className="glass rounded-2xl overflow-hidden max-w-3xl">
         <div className="flex items-center gap-2 px-4 py-3 border-b border-[var(--glass-border)]">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="ml-2 font-mono text-[11px] text-[var(--ink-muted)]">ayush@portfolio ~ %</span>
+          <span className="font-mono text-[11px] text-[var(--ink-muted)]">ayush@portfolio ~ %</span>
         </div>
 
         <div

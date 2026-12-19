@@ -42,11 +42,7 @@ export default function Contact() {
         viewport={{ once: true }}
         className="rounded-3xl glass p-10 md:p-16 text-center relative overflow-hidden"
       >
-        <div
-          className="pointer-events-none absolute inset-0 opacity-40"
-          style={{ background: 'radial-gradient(600px circle at 50% 0%, rgba(41,246,198,0.12), transparent 60%)' }}
-        />
-        <p className="font-mono text-sm text-[var(--mint)] mb-3 relative z-10">$ ./contact --send</p>
+        <p className="eyebrow">Contact</p>
         <h2 className="font-display font-semibold text-4xl md:text-5xl tracking-tight mb-5 relative z-10">
           Let's build something<br className="hidden sm:block" /> that ships.
         </h2>
@@ -67,28 +63,28 @@ export default function Contact() {
           <a
             href="/resume.pdf"
             target="_blank" rel="noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-sm font-mono hover:border-[var(--mint)] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-sm font-medium hover:border-[var(--mint)] transition-colors"
           >
             <FileText size={16} /> resume
           </a>
           <a
             href="https://github.com/ayush-s-tomar"
             target="_blank" rel="noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-sm font-mono hover:border-[var(--mint)] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-sm font-medium hover:border-[var(--mint)] transition-colors"
           >
             <GithubIcon size={16} /> github
           </a>
           <a
             href="https://www.linkedin.com/in/ayushsinghtomar"
             target="_blank" rel="noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-sm font-mono hover:border-[var(--mint)] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-sm font-medium hover:border-[var(--mint)] transition-colors"
           >
             <ExternalLink size={16} /> linkedin
           </a>
           <a
             href="https://dev.to/ayushsinghtomar"
             target="_blank" rel="noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-sm font-mono hover:border-[var(--mint)] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass text-sm font-medium hover:border-[var(--mint)] transition-colors"
           >
             <ExternalLink size={16} /> dev.to
           </a>

@@ -4,14 +4,7 @@ import { skills } from '../data';
 export default function Skills() {
   return (
     <section id="stack" className="relative py-28 px-6 max-w-6xl mx-auto">
-      <motion.p
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="font-mono text-sm text-[var(--mint)] mb-3"
-      >
-        $ pip freeze | grep stack
-      </motion.p>
+      <p className="eyebrow">Stack</p>
       <motion.h2
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}

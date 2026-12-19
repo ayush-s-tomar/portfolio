@@ -51,7 +51,7 @@ export default function Brief() {
         viewport={{ once: true }}
         className="glass rounded-3xl p-8 md:p-12"
       >
-        <p className="font-mono text-sm text-[var(--mint)] mb-3">$ cat recruiter-brief.md</p>
+        <p className="eyebrow">Brief</p>
         <h2 className="font-display font-semibold text-3xl md:text-4xl tracking-tight mb-8">The 30-second version.</h2>
 
         <div className="grid gap-10 md:grid-cols-2">

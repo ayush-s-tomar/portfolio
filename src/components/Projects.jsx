@@ -8,14 +8,7 @@ export default function Projects() {
 
   return (
     <section id="work" className="relative py-28 px-6 max-w-6xl mx-auto">
-      <motion.p
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="font-mono text-sm text-[var(--mint)] mb-3"
-      >
-        $ ls projects/ --deployed
-      </motion.p>
+      <p className="eyebrow">Work</p>
       <motion.h2
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -32,14 +25,7 @@ export default function Projects() {
         ))}
       </div>
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        className="font-mono text-xs text-[var(--ink-muted)] mt-16 mb-6"
-      >
-        $ ls projects/ --more
-      </motion.p>
+      <p className="eyebrow mt-16">More work</p>
       <div className="grid md:grid-cols-2 gap-5">
         {secondary.map((p, i) => (
           <ProjectCard key={p.id} project={p} index={i} />

@@ -9,7 +9,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <p className="font-mono text-sm text-[var(--mint)] mb-3">$ cat about.md</p>
+          <p className="eyebrow">About</p>
           <h2 className="font-display font-semibold text-4xl tracking-tight">
             From coursework to production.
           </h2>
