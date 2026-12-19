@@ -45,7 +45,7 @@ export default function ProofStrip() {
                 <CountUp to={s.value} decimals={s.decimals} suffix={s.suffix} />
               </p>
               <p className="sr-only">{s.value}{s.suffix} {s.label}</p>
-              <p className="mt-2 text-sm text-[var(--ink)]">{s.label}</p>
+              <p aria-hidden="true" className="mt-2 text-sm text-[var(--ink)]">{s.label}</p>
               <p className="mt-1 text-xs text-[var(--ink-muted)]">{s.sub}</p>
             </li>
           ))}

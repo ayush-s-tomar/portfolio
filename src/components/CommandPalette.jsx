@@ -119,6 +119,12 @@ export default function CommandPalette() {
               role="dialog"
               aria-modal="true"
               aria-label="Command palette"
+              onKeyDown={(e) => {
+                if (e.key === 'Tab') {
+                  e.preventDefault();
+                  inputRef.current?.focus();
+                }
+              }}
               initial={{ opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
@@ -137,8 +143,12 @@ export default function CommandPalette() {
                   }}
                   onKeyDown={onInputKeyDown}
                   placeholder="Jump to a section or project…"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="true"
                   aria-label="Search sections and projects"
                   aria-controls="palette-list"
+                  aria-activedescendant={filtered[active] ? `palette-option-${active}` : undefined}
                   className="bg-transparent outline-none text-sm w-full placeholder:text-[var(--ink-muted)] font-mono"
                 />
                 <kbd className="text-[10px] text-[var(--ink-muted)] font-mono border border-[var(--glass-border)] rounded px-1.5 py-0.5">esc</kbd>
@@ -150,6 +160,7 @@ export default function CommandPalette() {
                 {filtered.map((item, i) => (
                   <button
                     key={item.label + i}
+                    id={`palette-option-${i}`}
                     role="option"
                     aria-selected={i === active}
                     tabIndex={-1}
