@@ -3,10 +3,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 // Illustrative only: mirrors the plan -> act -> reflect -> loop pattern of AgentLoop.
 // No real run data is shown.
 const steps = [
-  { tag: 'plan', color: 'var(--violet)', text: 'split the question into sub-questions' },
+  { tag: 'plan', color: 'var(--ink)', text: 'split the question into sub-questions' },
   { tag: 'search', color: 'var(--mint)', text: 'query the live web for each one' },
-  { tag: 'reflect', color: 'var(--amber)', text: 'notes have a gap, not enough yet' },
-  { tag: 'loop', color: 'var(--amber)', text: 'search again, aimed at the gap' },
+  { tag: 'reflect', color: 'var(--ink)', text: 'notes have a gap, not enough yet' },
+  { tag: 'loop', color: 'var(--ink)', text: 'search again, aimed at the gap' },
   { tag: 'report', color: 'var(--mint)', text: 'write the answer with cited sources' },
 ];
 
@@ -19,13 +19,10 @@ export default function AgentTrace() {
         initial={{ opacity: 0, y: reduce ? 0 : 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: reduce ? 0 : 1.1, duration: 0.7 }}
-        className="rounded-2xl glass overflow-hidden shadow-[0_0_80px_-30px_rgba(41,246,198,0.35)]"
+        className="rounded-2xl glass overflow-hidden"
       >
         <div className="flex items-center gap-2 px-4 py-3 border-b border-[var(--glass-border)]">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="ml-2 font-mono text-[11px] text-[var(--ink-muted)]">agent.trace</span>
+          <span className="font-mono text-[11px] text-[var(--ink-muted)]">agent.trace</span>
         </div>
         <ol className="px-4 py-4 space-y-3 font-mono text-[13px]">
           {steps.map((s, i) => (

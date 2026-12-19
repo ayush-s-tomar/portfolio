@@ -45,14 +45,14 @@ export default function Nav() {
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? 'glass' : 'bg-transparent'}`}
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? 'glass-blur' : 'bg-transparent'}`}
     >
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <a href="#top" className="font-display font-semibold text-lg tracking-tight flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[var(--mint)] pulse-dot" />
-          ayush.tomar
+          <span className="w-2 h-2 rounded-full bg-[var(--mint)]" />
+          Ayush Singh Tomar
         </a>
-        <div className="hidden md:flex items-center gap-8 font-mono text-sm">
+        <div className="hidden md:flex items-center gap-8 text-sm">
           {links.map((l) => (
             <a key={l.href} href={l.href} className="relative transition-colors" style={{ color: active === l.href ? 'var(--mint)' : 'var(--ink-muted)' }}>
               {l.label}
@@ -70,9 +70,8 @@ export default function Nav() {
           href="#contact"
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.97 }}
-          className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-mono group overflow-hidden relative"
+          className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm group overflow-hidden relative"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--mint)] group-hover:animate-ping absolute" />
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--mint)]" />
           let's talk
         </motion.a>
@@ -80,7 +79,7 @@ export default function Nav() {
 
       {/* Phones: the desktop links are hidden, so show a scrollable strip instead */}
       <div className="md:hidden border-t border-[var(--glass-border)]">
-        <div className="max-w-6xl mx-auto px-6 py-2 flex gap-5 overflow-x-auto font-mono text-xs [scrollbar-width:none]">
+        <div className="max-w-6xl mx-auto px-6 py-2 flex gap-5 overflow-x-auto text-xs [scrollbar-width:none]">
           {links.map((l) => (
             <a
               key={l.href}
