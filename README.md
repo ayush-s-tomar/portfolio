@@ -66,7 +66,7 @@ src/
     Terminal, Brief               ask terminal, recruiter brief
     Nav, CommandPalette           navigation and the Ctrl/Cmd+K palette
     About, Skills, Contact        about, stack and contact sections
-    CustomCursor, ScrollProgress, GithubIcon
+    ScrollProgress, GithubIcon
 scripts/
   check-links.mjs                 weekly link check of the URLs in data.js
   og-card.html                    source of the 1200x630 share card (public/og.png)
