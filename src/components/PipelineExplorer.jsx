@@ -107,7 +107,7 @@ export default function PipelineExplorer() {
                   : 'border-[var(--glass-border)] text-[var(--ink-muted)] hover:text-[var(--ink)]')
               }
             >
-              <span className="opacity-60">0{i + 1}</span> {s.label}
+              <span>0{i + 1}</span> {s.label}
             </button>
             {i < stages.length - 1 && <ArrowRight size={14} aria-hidden="true" className="text-[var(--ink-muted)]" />}
           </div>

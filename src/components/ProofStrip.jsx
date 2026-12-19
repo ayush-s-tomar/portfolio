@@ -42,7 +42,7 @@ export default function ProofStrip() {
         viewport={{ once: true }}
       >
         <p className="font-mono text-xs text-[var(--ink-muted)] mb-4">
-          $ ./results --summary <span className="opacity-60"># measured on my own eval sets</span>
+          $ ./results --summary <span># measured on my own eval sets</span>
         </p>
         <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {stats.map((s) => (

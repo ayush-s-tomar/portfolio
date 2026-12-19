@@ -98,10 +98,9 @@ export default function CommandPalette() {
       <button
         onClick={() => setOpen(true)}
         className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass text-xs font-mono text-[var(--ink-muted)] hover:border-[var(--mint)] hover:text-[var(--ink)] transition-colors fixed bottom-6 right-6 z-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mint)]"
-        aria-label={`Open command palette (${shortcut})`}
         aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
       >
-        <Search size={13} /> <span className="opacity-70">{shortcut}</span>
+        <Search size={13} aria-hidden="true" /> <span className="sr-only">Open command palette </span><span>{shortcut}</span>
       </button>
 
       <AnimatePresence>
