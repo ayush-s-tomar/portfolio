@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowDown, FileText } from 'lucide-react';
 import GithubIcon from './GithubIcon';
 import AgentTrace from './AgentTrace';
+import GraphBoundary from './GraphBoundary';
 
 // Separate chunk, and only mounted once the browser is idle (never on data-saver),
 // so the hero text and buttons always paint first.
@@ -31,9 +32,11 @@ export default function Hero() {
   return (
     <section id="top" className="relative min-h-screen flex items-center grid-bg overflow-hidden">
       {graphReady && (
-        <Suspense fallback={null}>
-          <AgentGraph />
-        </Suspense>
+        <GraphBoundary>
+          <Suspense fallback={null}>
+            <AgentGraph />
+          </Suspense>
+        </GraphBoundary>
       )}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--bg)]/40 to-[var(--bg)]" />
 
