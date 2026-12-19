@@ -12,7 +12,6 @@ import Brief from './components/Brief';
 import ProofStrip from './components/ProofStrip';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
-import CustomCursor from './components/CustomCursor';
 import ScrollProgress from './components/ScrollProgress';
 import CommandPalette from './components/CommandPalette';
 
@@ -27,7 +26,6 @@ export default function App() {
           Skip to content
         </a>
         <ScrollProgress />
-        <CustomCursor />
         <CommandPalette />
         <Nav />
         <main id="main" tabIndex={-1} className="outline-none">
