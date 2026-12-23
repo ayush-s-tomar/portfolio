@@ -41,9 +41,10 @@ export default function ProjectCard({ project, index }) {
       data-card="flat"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, delay: (index % 2) * 0.06, ease: 'easeOut' }}
-      className="rounded-2xl glass p-6 flex flex-col justify-between min-h-[300px] hover:border-white/25 transition-colors"
+      className="project-card rounded-2xl glass p-6 flex flex-col justify-between min-h-[300px] hover:border-white/25 transition-colors"
     >
       <div>
         <div className="flex items-start justify-between gap-3 mb-4">

@@ -14,11 +14,13 @@ import Skills from './components/Skills';
 import Contact from './components/Contact';
 import ScrollProgress from './components/ScrollProgress';
 import CommandPalette from './components/CommandPalette';
+import AmbientBackdrop from './components/AmbientBackdrop';
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen">
+        <AmbientBackdrop />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--bg)]"
