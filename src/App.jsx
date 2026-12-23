@@ -1,4 +1,5 @@
-import { MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
@@ -15,8 +16,11 @@ import Contact from './components/Contact';
 import ScrollProgress from './components/ScrollProgress';
 import CommandPalette from './components/CommandPalette';
 import AmbientBackdrop from './components/AmbientBackdrop';
+import RecruiterMode from './components/RecruiterMode';
 
 export default function App() {
+  const [recruiterMode, setRecruiterMode] = useState(false);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen">
@@ -29,9 +33,10 @@ export default function App() {
         </a>
         <ScrollProgress />
         <CommandPalette />
-        <Nav />
+        <Nav recruiterMode={recruiterMode} onRecruiterModeChange={setRecruiterMode} />
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
+          <AnimatePresence>{recruiterMode && <RecruiterMode />}</AnimatePresence>
           <ProofStrip />
           <Projects />
           <Evidence />

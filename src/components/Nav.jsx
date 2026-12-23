@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { BriefcaseBusiness } from 'lucide-react';
 
 const links = [
   { href: '#work', label: 'work' },
@@ -10,7 +11,7 @@ const links = [
   { href: '#contact', label: 'contact' },
 ];
 
-export default function Nav() {
+export default function Nav({ recruiterMode, onRecruiterModeChange }) {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
 
@@ -66,15 +67,28 @@ export default function Nav() {
             </a>
           ))}
         </div>
-        <motion.a
-          href="#contact"
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.97 }}
-          className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm group overflow-hidden relative"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--mint)]" />
-          let's talk
-        </motion.a>
+        <div className="hidden md:flex items-center gap-2">
+          <motion.button
+            type="button"
+            aria-pressed={recruiterMode}
+            onClick={() => onRecruiterModeChange(!recruiterMode)}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm transition-colors ${recruiterMode ? 'bg-[var(--mint)] text-[var(--bg)]' : 'glass'}`}
+          >
+            <BriefcaseBusiness size={14} />
+            {recruiterMode ? 'exit recruiter view' : 'recruiter view'}
+          </motion.button>
+          <motion.a
+            href="#contact"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm group overflow-hidden relative"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--mint)]" />
+            let's talk
+          </motion.a>
+        </div>
       </div>
 
       {/* Phones: the desktop links are hidden, so show a scrollable strip instead */}
@@ -90,6 +104,9 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
+          <button type="button" aria-pressed={recruiterMode} onClick={() => onRecruiterModeChange(!recruiterMode)} className={`shrink-0 py-1 transition-colors ${recruiterMode ? 'text-[var(--mint)]' : 'text-[var(--ink-muted)]'}`}>
+            {recruiterMode ? 'exit recruiter' : 'recruiter view'}
+          </button>
         </div>
       </div>
     </motion.nav>
