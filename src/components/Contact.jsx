@@ -47,7 +47,7 @@ export default function Contact() {
           Let's build something<br className="hidden sm:block" /> that ships.
         </h2>
         <p className="text-[var(--ink-muted)] max-w-lg mx-auto mb-3 relative z-10">
-          Open to full-time AI Engineer / GenAI Developer roles and freelance
+          Open to AI Engineer / GenAI Developer internships and full-time roles and freelance
           work on agent systems and RAG pipelines.
         </p>
         <p className="font-mono text-xs text-[var(--mint)] mb-9 relative z-10">

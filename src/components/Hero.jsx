@@ -65,7 +65,7 @@ export default function Hero() {
           transition={{ delay: 0.35, duration: 0.7 }}
           className="mt-6 text-lg text-[var(--ink-muted)] max-w-xl leading-relaxed"
         >
-          AI Agent &amp; RAG Developer. I design multi-agent systems and RAG pipelines with
+          AI Engineer, AI Agents &amp; RAG. I design multi-agent systems and RAG pipelines with
           LangGraph, CrewAI, and FastAPI, test them with evals, then take them all the way
           to production.
         </motion.p>
@@ -106,7 +106,7 @@ export default function Hero() {
         >
           <p className="inline-flex items-center gap-2.5 rounded-full border border-[var(--glass-border)] px-4 py-1.5 text-xs text-[var(--ink)]">
             <span className="h-2 w-2 rounded-full bg-[var(--mint)]" />
-            Open to full-time AI Engineer roles, graduating 2027
+            Open to AI Engineer internships and full-time roles, graduating 2027
           </p>
           <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-[var(--ink-muted)]">
             <span>RAG with a built-in LLM-judge eval</span>
