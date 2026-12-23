@@ -77,7 +77,7 @@ function respond(raw) {
     case 'hire':
       return {
         out: [
-          'Open to full-time AI Engineer / GenAI Developer roles (graduating 2027) and freelance work on agent systems and RAG pipelines.',
+          'Open to AI Engineer / GenAI Developer internships and full-time roles (graduating 2027) and freelance work on agent systems and RAG pipelines.',
           'Strongest fit: LLM evaluation, RAG, agent orchestration, LoRA fine-tuning.',
           'start here: mailto:' + EMAIL,
         ],

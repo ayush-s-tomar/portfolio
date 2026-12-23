@@ -18,7 +18,7 @@ const proof = [
 ];
 
 const summary = [
-  'Ayush Singh Tomar: AI Agent & RAG Developer',
+  'Ayush Singh Tomar: AI Engineer, AI Agents & RAG',
   ...rows.map(([k, v]) => k + ': ' + v),
   'Proof:',
   ...proof.map((p) => '- ' + p),
