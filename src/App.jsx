@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig } from 'framer-motion';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
@@ -20,6 +20,14 @@ import RecruiterMode from './components/RecruiterMode';
 
 export default function App() {
   const [recruiterMode, setRecruiterMode] = useState(false);
+
+  useEffect(() => {
+    if (!recruiterMode) return undefined;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById('recruiter-summary')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [recruiterMode]);
 
   return (
     <MotionConfig reducedMotion="user">
