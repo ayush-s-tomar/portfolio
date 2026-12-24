@@ -65,8 +65,8 @@ export default function Hero() {
           transition={{ delay: 0.35, duration: 0.7 }}
           className="mt-6 text-lg text-[var(--ink-muted)] max-w-xl leading-relaxed"
         >
-          AI Engineer, AI Agents &amp; RAG. I design multi-agent systems and RAG pipelines with
-          LangGraph, CrewAI, and FastAPI, test them with evals, then take them all the way
+          AI Engineer, AI Agents &amp; RAG. I design AI agents and RAG pipelines with
+          LangGraph and FastAPI, test them with evals, then take them all the way
           to production.
         </motion.p>
 

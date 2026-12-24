@@ -13,7 +13,7 @@ Then found a second, subtler bug: queries were being embedded with Cohere's sear
 Built an LLM-as-judge eval harness to catch regressions automatically — then found a bug in the judge itself: it was scoring answers against a shorter context slice than the answer model actually saw, falsely penalizing correct answers as unsupported. Fixed the judge, then hit a third issue — the reasoning model was silently returning empty answers on hard questions because max_tokens didn't account for internal reasoning tokens, with no error thrown. Caught only via structured logging of finish_reason.`,
     stack: ['Next.js', 'Supabase', 'pgvector', 'Cohere', 'Groq'],
     // Keep in sync with the live /eval dashboard; re-check before each deploy.
-    metric: { value: '8–9/10', label: 'LLM-judge score' },
+    metric: { value: '8–9/10', label: 'self-graded, 8-question set' },
     links: { github: 'https://github.com/ayush-s-tomar/intellect-docs-ai', demo: 'https://intellect-docs-ai.vercel.app/' },
     status: 'live',
   },
@@ -81,7 +81,7 @@ Built an LLM-as-judge eval harness to catch regressions automatically — then f
 ];
 
 export const skills = {
-  'agents & orchestration': ['LangGraph', 'LangChain', 'CrewAI', 'Multi-agent design', 'MCP'],
+  'agents & orchestration': ['LangGraph', 'LangChain', 'Tool calling', 'MCP'],
   'models & inference': ['Groq', 'RAG pipelines', 'LoRA fine-tuning', 'Evals (LLM-as-judge)', 'Prompt engineering', 'PyTorch', 'Hugging Face', 'scikit-learn'],
   'backend': ['FastAPI', 'Flask', 'Python', 'REST APIs'],
   'frontend': ['React', 'Next.js', 'TypeScript', 'Vite', 'Streamlit'],

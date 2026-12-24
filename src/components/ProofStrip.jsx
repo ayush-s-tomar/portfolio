@@ -5,7 +5,7 @@ import { animate, motion, useInView, useReducedMotion } from 'framer-motion';
 const stats = [
   { value: 88.5, decimals: 1, suffix: '%', label: 'verdict accuracy', sub: 'synthetic data; 44.4% on hand-written resumes' },
   { value: 5.39, decimals: 2, suffix: ' pts', label: 'mean score error', sub: 'down from 32.03 on the same 96 examples' },
-  { value: 9, decimals: 0, prefix: '8–', suffix: ' / 10', label: 'LLM-judge score', sub: 'AskMyDocs range across later runs, 7.1 in run 1; self-graded' },
+  { value: 9, decimals: 0, prefix: '8–', suffix: ' / 10', label: 'LLM-judge score', sub: 'AskMyDocs, old 8-question set, one document; self-graded' },
   { value: 103, decimals: 0, suffix: '', label: 'unit tests', sub: 'AskMyDocs, run in CI on every push' },
 ];
 
