@@ -22,7 +22,7 @@ Built an LLM-as-judge eval harness to catch regressions automatically — then f
     name: 'SalesAgent',
     tag: 'LangGraph · B2B Automation',
     categories: ['AI Agents', 'Production Systems'],
-    blurb: 'Paste a LinkedIn URL — the agent researches the lead, scores them with a trained ML model, drafts a personalized cold email, and pushes it into a CRM pipeline.',
+    blurb: 'Paste a LinkedIn URL — the agent researches the lead, scores them with a Random Forest (synthetic training data), drafts a fact-grounded email, and pushes it into a CRM pipeline.',
     detail: 'A LangGraph agent chained to a Random Forest scoring model and Tavily search for live research, with SQLite-backed memory so the pipeline remembers every lead it has touched. A self-built eval harness caught two production bugs before they shipped.',
     stack: ['LangGraph', 'FastAPI', 'React', 'scikit-learn', 'Groq'],
     metric: { value: '4', label: 'stage pipeline' },
@@ -82,7 +82,7 @@ Built an LLM-as-judge eval harness to catch regressions automatically — then f
 
 export const skills = {
   'agents & orchestration': ['LangGraph', 'CrewAI', 'Multi-agent design', 'MCP'],
-  'models & inference': ['Groq / LLaMA', 'RAG pipelines', 'LoRA fine-tuning', 'Evals (LLM-as-judge)', 'Prompt engineering'],
+  'models & inference': ['Groq', 'RAG pipelines', 'LoRA fine-tuning', 'Evals (LLM-as-judge)', 'Prompt engineering'],
   'backend': ['FastAPI', 'Flask', 'Python', 'REST APIs'],
   'frontend': ['React', 'Vite', 'Streamlit'],
   'data & infra': ['Supabase', 'pgvector', 'SQLite', 'Docker'],
