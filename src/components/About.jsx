@@ -29,15 +29,15 @@ export default function About() {
             from what broke on the way.
           </p>
           <p>
-            My focus is <span className="text-[var(--ink)]">multi-agent orchestration</span>,
-            LangGraph and CrewAI systems that research, score and act, paired with{' '}
+            My focus is <span className="text-[var(--ink)]">agent orchestration</span>,
+            LangGraph workflows that research, score and act, paired with{' '}
             <span className="text-[var(--ink)]">RAG pipelines</span> that hold up on
             real documents, not clean demo PDFs. I measure what I build: I wrote an
             LLM-judge eval for AskMyDocs, found a bug in the judge itself, and report
             its run-to-run noise (about a point) next to the score.
           </p>
           <p>
-            Currently freelancing on multi-agent systems and RAG builds while
+            Currently freelancing on AI agents and RAG builds while
             looking for a full-time AI Engineer / GenAI Developer role.
           </p>
         </motion.div>
