@@ -39,7 +39,7 @@ export default function RecruiterMode() {
             </div>
             <div>
               <p className="font-mono text-xs text-[var(--ink-muted)] mb-1">availability</p>
-              <p className="text-sm">Full-time from 2027 · Freelance work now · Gwalior, India</p>
+              <p className="text-sm">Internships and full-time roles · Graduating July 2027 · Gwalior, India</p>
             </div>
             <div>
               <p className="font-mono text-xs text-[var(--ink-muted)] mb-1">core strengths</p>

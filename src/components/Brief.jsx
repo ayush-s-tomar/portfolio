@@ -6,14 +6,14 @@ const EMAIL = 'ayushsinghtomar22@gmail.com';
 
 const rows = [
   ['Target roles', 'AI Engineer, GenAI Developer, LLM evaluation / agentic AI'],
-  ['Availability', 'Full-time from 2027 (final-year B.Tech IT, MITS Gwalior). Freelance work now.'],
+  ['Availability', 'Open to internships and full-time roles. Graduating July 2027 (B.Tech IT, MITS Gwalior). Freelance work now.'],
   ['Location', 'Gwalior, India (UTC+05:30)'],
   ['Fastest in', 'Python, LangGraph, FastAPI, RAG, LoRA/PEFT, LLM-as-judge evals'],
 ];
 
 const proof = [
-  'LoRA fine-tune: verdict accuracy 17.7% to 88.5% on 96 held-out examples',
-  'RAG: hybrid retrieval, a built-in LLM-judge eval (7.1 to 9.3 over six runs), and 45 unit tests in CI',
+  'LoRA fine-tune: verdict accuracy 17.7% to 88.5% on 96 synthetic held-out examples (44.4% on 36 hand-written resumes)',
+  'RAG: hybrid retrieval, a built-in LLM-judge eval (7.1 to 9.3 over six runs), and 103 unit tests in CI',
   'Built an LLM-as-judge harness, then found and fixed a bug in the judge itself',
 ];
 
