@@ -81,10 +81,10 @@ Built an LLM-as-judge eval harness to catch regressions automatically — then f
 ];
 
 export const skills = {
-  'agents & orchestration': ['LangGraph', 'CrewAI', 'Multi-agent design', 'MCP'],
-  'models & inference': ['Groq', 'RAG pipelines', 'LoRA fine-tuning', 'Evals (LLM-as-judge)', 'Prompt engineering'],
+  'agents & orchestration': ['LangGraph', 'LangChain', 'CrewAI', 'Multi-agent design', 'MCP'],
+  'models & inference': ['Groq', 'RAG pipelines', 'LoRA fine-tuning', 'Evals (LLM-as-judge)', 'Prompt engineering', 'PyTorch', 'Hugging Face', 'scikit-learn'],
   'backend': ['FastAPI', 'Flask', 'Python', 'REST APIs'],
-  'frontend': ['React', 'Vite', 'Streamlit'],
-  'data & infra': ['Supabase', 'pgvector', 'SQLite', 'Docker'],
+  'frontend': ['React', 'Next.js', 'TypeScript', 'Vite', 'Streamlit'],
+  'data & infra': ['PostgreSQL', 'Supabase', 'pgvector', 'SQLite', 'Docker'],
   'deploy': ['Render', 'Vercel', 'Streamlit Cloud', 'GitHub Actions'],
 };
