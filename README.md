@@ -8,7 +8,7 @@
 
 A dark, glassmorphic portfolio for an AI Agent & RAG Developer, built to show shipped work and measured results rather than list skills. Every project card links to a live deployment, and every number on the page comes from an eval I ran, with its limits stated next to it.
 
-![Ayush Singh Tomar, AI Agent and RAG Developer. LoRA verdict accuracy 17.7% to 88.5%, RAG LLM-judge score 9.3 out of 10, 45 tests in CI.](public/og.png)
+![Ayush Singh Tomar, AI Agent and RAG Developer. LoRA verdict accuracy 17.7% to 88.5%, RAG LLM-judge score 9.3 out of 10, 103 tests in CI.](public/og.png)
 
 **Where to look first:** the Evidence section, then the Pipeline explorer, then type `evals` or `bugs` into the Ask terminal.
 

@@ -55,6 +55,7 @@ function respond(raw) {
         out: [
           'Resume Screener (LoRA, 96 held-out examples)',
           '  verdict accuracy   17.7% zero-shot -> 88.5% fine-tuned',
+          '  hand-written       44.4% on 36 hand-written resumes',
           '  mean score error   32.03 pts -> 5.39 pts',
           'AskMyDocs (RAG, LLM judge, 8 questions, self-graded)',
           '  judge score        7.1 (run 1) -> 9.3 (run 6), about +/-1 between identical runs',

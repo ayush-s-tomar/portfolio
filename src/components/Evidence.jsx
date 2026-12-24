@@ -15,7 +15,7 @@ const cases = [
       { label: 'Zero-shot with rubric in prompt', value: 18.8 },
       { label: 'LoRA fine-tuned (0.44% of weights)', value: 88.5 },
     ],
-    note: 'Both versions return valid JSON, and the rubric alone barely moved the needle. Only the adapter made the right call.',
+    note: 'Both versions return valid JSON, and the rubric alone barely moved the needle. Only the adapter made the right call. These are synthetic examples; accuracy was 44.4% on 36 hand-written resumes.',
     href: 'https://github.com/ayush-s-tomar/resume-screener-lora',
     linkLabel: 'view repo',
   },
@@ -139,7 +139,7 @@ export default function Evidence() {
       </div>
 
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-[var(--ink-muted)]">
-        <span>Eval harness: LLM-as-judge plus deterministic checks. CI runs 45 unit tests, lint and a build on every push.</span>
+        <span>Eval harness: LLM-as-judge plus deterministic checks. CI runs 103 unit tests, lint and a build on every push.</span>
         <a
           href="https://intellect-docs-ai.vercel.app/eval"
           target="_blank" rel="noreferrer"
